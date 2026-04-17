@@ -1,0 +1,141 @@
+
+import React from 'react';
+import { PortfolioProject } from '../../types';
+import { ProjectThemeColors } from '../../theme';
+import Paragraph from '../ui_elements/Paragraph';
+import StyledList from '../ui_elements/StyledList';
+
+interface DefaultProjectLayoutProps {
+  project: PortfolioProject;
+  themeColors: ProjectThemeColors; 
+}
+
+const DefaultProjectLayout: React.FC<DefaultProjectLayoutProps> = ({ project, themeColors: theme }) => {
+  const pageContextTheme = {
+    ...theme,
+    glassTextPrimary: theme.textColorPrimary,
+    glassTextSecondary: theme.textColorSecondary,
+    glassTextMuted: theme.textColorMuted,
+    glassHeadingColor: theme.headingColor,
+  };
+
+  return (
+    <div className="animate-in fade-in duration-700">
+      {/* Cinematic Header */}
+      <header className="mb-24 space-y-10">
+        <div className="space-y-4">
+          <div className="flex items-center gap-3">
+            <span className="w-12 h-[1px]" style={{ backgroundColor: theme.primary }}></span>
+            <span className="text-xs font-bold uppercase tracking-[0.3em]" style={{ color: theme.primary }}>
+              {project.client} &bull; {project.year}
+            </span>
+          </div>
+          <h1 className="text-6xl md:text-8xl lg:text-9xl font-black tracking-tighter leading-[0.85] py-4" style={{ color: theme.headingColor }}>
+            {project.title.split('–')[0]}
+          </h1>
+        </div>
+
+        <div className="relative w-full aspect-[21/9] rounded-[3rem] overflow-hidden shadow-2xl group border border-white/5">
+          <img
+            src={project.imageUrl}
+            alt={project.title}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            loading="lazy"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+        </div>
+      </header>
+
+      {/* Main Content Grid */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-24">
+        
+        {/* Sidebar: Role & Tags */}
+        <aside className="lg:col-span-4 space-y-12">
+          <div className="space-y-6">
+            <h3 className="text-xs font-bold uppercase tracking-widest opacity-40">Role & Focus</h3>
+            <p className="text-xl font-bold tracking-tight">{project.role || "Lead UX Researcher"}</p>
+          </div>
+
+          <div className="space-y-6">
+            <h3 className="text-xs font-bold uppercase tracking-widest opacity-40">Methodologies</h3>
+            <div className="flex flex-wrap gap-2">
+              {project.tags.map((tag, i) => (
+                <span key={i} className="px-4 py-2 rounded-xl text-sm font-semibold border" style={{ borderColor: theme.glassBorder, backgroundColor: `${theme.primary}05` }}>
+                  {tag}
+                </span>
+              ))}
+            </div>
+          </div>
+        </aside>
+
+        {/* Storytelling Narrative */}
+        <main className="lg:col-span-8 space-y-32">
+          
+          <section id="overview" className="space-y-8">
+            <h2 className="text-3xl font-black tracking-tight" style={{ color: theme.glassHeadingColor }}>Executive Summary</h2>
+            <Paragraph theme={pageContextTheme} variant="primary" className="text-2xl md:text-3xl leading-snug font-medium opacity-90">
+              {project.shortDescription}
+            </Paragraph>
+          </section>
+
+          <section id="challenge" className="space-y-8">
+            <div className="flex items-center gap-4">
+              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: theme.primary }}></div>
+              <h2 className="text-xs font-bold uppercase tracking-widest opacity-40">The Challenge</h2>
+            </div>
+            <div className="prose prose-invert prose-lg max-w-none">
+              <Paragraph theme={pageContextTheme} variant="primary" isHtml className="text-lg md:text-xl leading-relaxed">
+                {project.problem}
+              </Paragraph>
+            </div>
+          </section>
+
+          <section id="approach" className="space-y-12 p-10 md:p-14 rounded-[3rem] border border-white/5" style={{ backgroundColor: `${theme.primary}05` }}>
+            <div className="space-y-8">
+              <h2 className="text-3xl font-black tracking-tight" style={{ color: theme.glassHeadingColor }}>The Approach</h2>
+              <Paragraph theme={pageContextTheme} variant="primary" isHtml className="text-lg md:text-xl leading-relaxed">
+                {project.solution}
+              </Paragraph>
+            </div>
+
+            {project.detailedMethodology && project.detailedMethodology.length > 0 && (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8">
+                {project.detailedMethodology.map((m, i) => (
+                  <div key={i} className="p-8 rounded-3xl border border-white/10 backdrop-blur-md transition-all hover:border-white/20" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
+                    <p className="text-lg font-bold tracking-tight mb-2" style={{ color: theme.primary }}>{m.split(':')[0]}</p>
+                    <p className="text-sm opacity-60 leading-relaxed font-medium">{m.split(':')[1] || m}</p>
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
+
+          <section id="impact" className="space-y-10">
+            <div className="flex items-center gap-4">
+              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: theme.secondary }}></div>
+              <h2 className="text-xs font-bold uppercase tracking-widest opacity-40">Impact & Results</h2>
+            </div>
+            <Paragraph theme={pageContextTheme} variant="primary" isHtml className="text-4xl md:text-5xl font-black tracking-tighter leading-tight" style={{ color: theme.primary }}>
+              {project.impact}
+            </Paragraph>
+            
+            {project.keyLearnings && project.keyLearnings.length > 0 && (
+              <div className="pt-12">
+                 <h3 className="text-xl font-bold mb-8">Key Insights</h3>
+                 <StyledList items={project.keyLearnings} theme={pageContextTheme} paragraphVariant="primary" />
+              </div>
+            )}
+          </section>
+
+        </main>
+      </div>
+
+      <footer className="mt-48 text-center space-y-8">
+        <div className="h-16 w-[1px] mx-auto bg-gradient-to-b from-transparent to-white/20"></div>
+        <p className="text-xs font-bold uppercase tracking-[0.5em] opacity-30">End of Case Study</p>
+      </footer>
+    </div>
+  );
+};
+
+export default DefaultProjectLayout;
