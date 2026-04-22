@@ -19,7 +19,7 @@ export const StrategistHallucinationInfographic: React.FC<StrategistHallucinatio
 
   return (
     <div className="w-full relative flex justify-center items-start overflow-visible font-sans pt-10 perspective-[2000px]">
-      <svg width="100%" height="auto" viewBox="0 0 500 300" className="drop-shadow-sm max-w-full">
+      <svg width="100%" height="auto" viewBox="0 0 500 300" className="drop-shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] max-w-full">
         {/* Robot shadow */}
         <ellipse cx="200" cy="270" rx="90" ry="6" fill="#000000" opacity="0.1" />
         

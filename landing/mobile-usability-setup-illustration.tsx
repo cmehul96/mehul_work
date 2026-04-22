@@ -46,12 +46,12 @@ export function MobileUsabilitySetupIllustration() {
 
                 {/* Figma Status Badge */}
                 <motion.div
-                    className="flex items-center gap-2.5 px-3.5 py-1.5 bg-background/60 border border-primary/20 rounded-full backdrop-blur-md shadow-sm"
+                    className="flex items-center gap-2.5 px-3.5 py-1.5 bg-background/60 border border-black   shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                     initial={{ y: -20, opacity: 0 }}
                     animate={{ y: 0, opacity: 1 }}
                     transition={{ delay: 0.2 }}
                 >
-                    <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse shadow-[0_0_8px_hsl(var(--primary))]" />
+                    <div className="w-1.5 h-1.5  bg-primary animate-pulse shadow-[0_0_8px_hsl(var(--primary))]" />
                     <div className="flex items-center gap-2">
                         <span className="text-[9px] font-bold text-primary tracking-widest uppercase">Figma Link Connected</span>
                         <div className="w-px h-3 bg-primary/20" />
@@ -80,29 +80,29 @@ export function MobileUsabilitySetupIllustration() {
                                             }}
                                             exit={{ opacity: 0, scale: 0.8 }}
                                             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                                            className="absolute inset-0 bg-background border border-border/60 rounded-[28px] overflow-hidden"
+                                            className="absolute inset-0 bg-background border border-black  overflow-hidden"
                                         >
                                             {/* Phone UI elements */}
-                                            <div className="absolute top-0 inset-x-0 h-6 border-b border-border/40 flex items-center px-3 justify-between bg-muted/5 backdrop-blur-sm">
-                                                <div className="w-10 h-1.5 bg-muted/20 rounded-full mx-auto" />
+                                            <div className="absolute top-0 inset-x-0 h-6 border-b border-black flex items-center px-3 justify-between bg-muted/5 ">
+                                                <div className="w-10 h-1.5 bg-muted/20  mx-auto" />
                                             </div>
 
                                             <div className="p-3 pt-9 space-y-3">
                                                 {/* Mock UI Patterns */}
-                                                <div className="h-7 w-full bg-primary/5 rounded-xl border border-primary/10 flex items-center px-2 shadow-sm">
-                                                    <div className="w-3 h-3 rounded-full bg-primary/20 mr-2 flex items-center justify-center">
-                                                        <div className="w-1.5 h-1.5 rounded-full bg-primary/40" />
+                                                <div className="h-7 w-full bg-primary/5  border border-black flex items-center px-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                                                    <div className="w-3 h-3  bg-primary/20 mr-2 flex items-center justify-center">
+                                                        <div className="w-1.5 h-1.5  bg-primary/40" />
                                                     </div>
-                                                    <div className="h-1.5 w-1/2 bg-primary/10 rounded" />
+                                                    <div className="h-1.5 w-1/2 bg-primary/10 " />
                                                 </div>
 
                                                 <div className="space-y-2.5">
                                                     {[1, 2, 3].map(item => (
-                                                        <div key={item} className="h-12 w-full bg-muted/5 rounded-[16px] border border-border/30 p-2.5 flex items-center gap-3">
-                                                            <div className="w-7 h-7 rounded-lg bg-muted/10 shrink-0 shadow-inner" />
+                                                        <div key={item} className="h-12 w-full bg-muted/5  border border-black p-2.5 flex items-center gap-3">
+                                                            <div className="w-7 h-7  bg-muted/10 shrink-0 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" />
                                                             <div className="space-y-1.5 flex-1">
-                                                                <div className="h-1.5 w-full bg-muted/10 rounded" />
-                                                                <div className="h-1 w-2/3 bg-muted/5 rounded" />
+                                                                <div className="h-1.5 w-full bg-muted/10 " />
+                                                                <div className="h-1 w-2/3 bg-muted/5 " />
                                                             </div>
                                                         </div>
                                                     ))}
@@ -130,7 +130,7 @@ export function MobileUsabilitySetupIllustration() {
 
                             {/* Status Overlay */}
                             <motion.div
-                                className="absolute -bottom-6 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-background/95 backdrop-blur-md border border-primary/20 rounded-full z-[60] shadow-xl flex items-center gap-2.5"
+                                className="absolute -bottom-6 left-1/2 -translate-x-1/2 px-4 py-1.5 bg-background/95  border border-black  z-[60] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] flex items-center gap-2.5"
                                 animate={{ y: [0, -3, 0] }}
                                 transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
                             >
@@ -163,25 +163,25 @@ export function MobileUsabilitySetupIllustration() {
 
                                     <div className="grid grid-cols-2 gap-3 w-full">
                                         <motion.div
-                                            className="bg-primary/5 border border-primary/10 p-3 rounded-2xl flex flex-col items-center justify-center gap-2 group transition-all"
+                                            className="bg-primary/5 border border-black p-3  flex flex-col items-center justify-center gap-2 group transition-all"
                                             initial={{ scale: 0.9, opacity: 0 }}
                                             animate={{ scale: 1, opacity: 1 }}
                                             transition={{ delay: 0.4 }}
                                         >
                                             <FileText className="w-4 h-4 text-primary" />
                                             <span className="text-[8px] font-bold text-foreground tracking-tight">Mobile Tasks</span>
-                                            <CheckCircle2 className="w-3 h-3 text-primary shadow-sm" />
+                                            <CheckCircle2 className="w-3 h-3 text-primary shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" />
                                         </motion.div>
 
                                         <motion.div
-                                            className="bg-muted/5 border border-border/40 p-3 rounded-2xl flex flex-col items-center justify-center gap-2"
+                                            className="bg-muted/5 border border-black p-3  flex flex-col items-center justify-center gap-2"
                                             initial={{ scale: 0.9, opacity: 0 }}
                                             animate={{ scale: 1, opacity: 1 }}
                                             transition={{ delay: 0.6 }}
                                         >
                                             <MessageSquare className="w-4 h-4 text-primary/60" />
                                             <span className="text-[8px] font-bold text-foreground tracking-tight">Probing Logic</span>
-                                            <CheckCircle2 className="w-3 h-3 text-primary shadow-sm" />
+                                            <CheckCircle2 className="w-3 h-3 text-primary shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]" />
                                         </motion.div>
                                     </div>
                                 </motion.div>
@@ -194,11 +194,11 @@ export function MobileUsabilitySetupIllustration() {
                                     className="flex flex-col items-center gap-3.5"
                                 >
                                     <div className="relative">
-                                        <div className="w-14 h-14 rounded-2xl bg-primary/5 border border-dashed border-primary/20 flex items-center justify-center shadow-inner">
+                                        <div className="w-14 h-14  bg-primary/5 border border-black border-black flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
                                             <Layout className="w-7 h-7 text-primary/20" />
                                         </div>
                                         <motion.div
-                                            className="absolute -top-1.5 -right-1.5 p-1.5 bg-background rounded-full border border-border/40 shadow-sm"
+                                            className="absolute -top-1.5 -right-1.5 p-1.5 bg-background  border border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                                             animate={{ rotate: 360 }}
                                             transition={{ duration: 6, repeat: Infinity, ease: "linear" }}
                                         >

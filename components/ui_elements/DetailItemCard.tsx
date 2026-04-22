@@ -16,19 +16,20 @@ interface DetailItemCardProps {
 const DetailItemCard: React.FC<DetailItemCardProps> = ({ icon, title, description, theme, className, children, style, metrics }) => {
   return (
     <div
-      className={`rounded-2xl p-4 md:p-5 flex flex-col ${className || ''}`} // Main card is flex-col
+      className={`border-4 border-black p-5 flex flex-col transition-all hover:-translate-x-1 hover:-translate-y-1 ${className || ''}`}
       style={{
-        backgroundColor: theme.surfaceContainer, // Using surfaceContainer for a bit more pop than surfaceContainerLow in dark mode
-        color: theme.onSurfaceVariant, // Default text color on this surface
-        ...style, // Apply passed style, allowing overrides
+        backgroundColor: 'white',
+        color: 'black',
+        boxShadow: '8px 8px 0px 0px rgba(0,0,0,1)',
+        ...style,
       }}
     >
       {/* Icon Part */}
       <span
-        className="p-2.5 rounded-lg self-start mb-3" // Icon self-start, margin-bottom
+        className="p-2.5 border-2 border-black self-start mb-3"
         style={{
-          backgroundColor: theme.primaryContainer,
-          color: theme.onPrimaryContainer,
+          backgroundColor: '#4285F4',
+          color: 'white',
         }}
         aria-hidden="true"
       >
@@ -36,25 +37,25 @@ const DetailItemCard: React.FC<DetailItemCardProps> = ({ icon, title, descriptio
       </span>
 
       {/* Text Content Part (Title, Description) */}
-      <div className="w-full"> {/* Text content takes full width below icon */}
+      <div className="w-full">
         {title && (
-          <h4 className="text-md md:text-lg font-semibold mb-1.5" style={{ color: theme.onSurface }}> {/* Heading color on surface */}
+          <h4 className="text-lg md:text-xl font-black mb-1.5 uppercase tracking-tighter" style={{ color: 'black' }}>
             {title}
           </h4>
         )}
         {typeof description === 'string' ? (
-          <p className="text-sm md:text-base leading-relaxed" style={{ color: theme.onSurfaceVariant }}>{description}</p>
+          <p className="text-sm md:text-base leading-relaxed font-bold opacity-80" style={{ color: 'black' }}>{description}</p>
         ) : (
-          <div className="text-sm md:text-base leading-relaxed" style={{ color: theme.onSurfaceVariant }}>{description}</div>
+          <div className="text-sm md:text-base leading-relaxed font-bold opacity-80" style={{ color: 'black' }}>{description}</div>
         )}
       </div>
 
       {metrics && metrics.length > 0 && (
-        <div className="mt-4 pt-4 flex flex-col gap-2 border-t" style={{ borderColor: theme.outlineVariant }}>
+        <div className="mt-4 pt-4 flex flex-col gap-2 border-t-2 border-black">
           {metrics.map((m, idx) => (
-            <div key={idx} className="flex justify-between items-center text-xs">
-              <span className="opacity-60">{m.label}</span>
-              <span className="font-bold" style={{ color: theme.primary }}>{m.value}</span>
+            <div key={idx} className="flex justify-between items-center text-[10px] font-black uppercase tracking-widest">
+              <span className="opacity-50">{m.label}</span>
+              <span className="px-2 py-0.5 bg-black text-white">{m.value}</span>
             </div>
           ))}
         </div>

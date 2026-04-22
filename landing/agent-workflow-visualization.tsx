@@ -286,7 +286,7 @@ export function AgentWorkflowVisualization() {
         <div className="flex flex-col items-center gap-2 -translate-x-1/2 -translate-y-1/2">
           {/* Planet */}
           <motion.div
-            className={`${size.container} rounded-full bg-primary/10 border-2 border-primary/20 flex items-center justify-center backdrop-blur-sm transition-all duration-200`}
+            className={`${size.container}  bg-primary/10 border-2 border-black flex items-center justify-center  transition-all duration-200`}
             whileHover={{
               scale: 1.15,
               backgroundColor: 'rgba(var(--primary-rgb), 0.2)',
@@ -297,7 +297,7 @@ export function AgentWorkflowVisualization() {
           </motion.div>
 
           {/* Label */}
-          <span className={`${size.text} font-medium text-primary whitespace-nowrap bg-background/80 backdrop-blur-sm px-2 py-0.5 rounded-full border border-primary/10`}>
+          <span className={`${size.text} font-medium text-primary whitespace-nowrap bg-background/80  px-2 py-0.5  border border-black`}>
             {planet.label}
           </span>
         </div>
@@ -308,7 +308,7 @@ export function AgentWorkflowVisualization() {
   // Orbital rings (visible guides)
   const OrbitalRing = ({ radius, opacity = 0.2 }: { radius: number; opacity?: number }) => (
     <div
-      className="absolute border border-primary/30 rounded-full pointer-events-none"
+      className="absolute border border-black  pointer-events-none"
       style={{
         width: radius * 2,
         height: radius * 2,
@@ -358,14 +358,14 @@ export function AgentWorkflowVisualization() {
               }}
             >
               {/* Tooltip content - redesigned */}
-              <div className="relative bg-gradient-to-br from-primary via-primary to-primary/90 text-primary-foreground rounded-xl shadow-2xl border border-primary-foreground/10 backdrop-blur-md overflow-hidden min-w-[280px] max-w-[320px]">
+              <div className="relative bg-gradient-to-br from-primary via-primary to-primary/90 text-primary-foreground  shadow-2xl border border-black-foreground/10  overflow-hidden min-w-[280px] max-w-[320px]">
                 {/* Subtle shine effect */}
                 <div className="absolute inset-0 bg-gradient-to-br from-white/10 via-transparent to-transparent" />
 
                 {/* Content */}
                 <div className="relative px-4 py-3 flex items-start gap-3">
                   {/* Icon container */}
-                  <div className="flex-shrink-0 w-9 h-9 rounded-lg bg-primary-foreground/15 border border-primary-foreground/20 flex items-center justify-center mt-0.5">
+                  <div className="flex-shrink-0 w-9 h-9  bg-primary-foreground/15 border border-black-foreground/20 flex items-center justify-center mt-0.5">
                     <Icon className="w-5 h-5 text-primary-foreground" />
                   </div>
 
@@ -440,7 +440,7 @@ export function AgentWorkflowVisualization() {
         <div className="relative z-10">
           {/* Multiple layered sun glow effects */}
           <motion.div
-            className="absolute inset-0 rounded-full blur-3xl bg-primary/20"
+            className="absolute inset-0   bg-primary/20"
             style={{
               willChange: "transform, opacity",
               transform: "translateZ(0)",
@@ -466,7 +466,7 @@ export function AgentWorkflowVisualization() {
             }
           />
           <motion.div
-            className="absolute inset-0 rounded-full blur-2xl bg-primary/15"
+            className="absolute inset-0   bg-primary/15"
             style={{
               willChange: "transform, opacity",
               transform: "translateZ(0)",
@@ -493,7 +493,7 @@ export function AgentWorkflowVisualization() {
             }
           />
           <motion.div
-            className="absolute inset-0 rounded-full blur-xl bg-primary/10"
+            className="absolute inset-0   bg-primary/10"
             style={{
               willChange: "transform, opacity",
               transform: "translateZ(0)",

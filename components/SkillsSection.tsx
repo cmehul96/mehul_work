@@ -3,7 +3,7 @@
 import React from 'react';
 import { Skill } from '../types';
 import Section from './Section';
-import StyledCard from './GlassCard';
+import StyledCard from './PixelCard';
 import { Squares2X2IconConst } from '../constants';
 import { ProjectThemeColors } from '../theme';
 
@@ -17,31 +17,25 @@ interface SkillCategoryProps {
 const SkillCategory: React.FC<SkillCategoryProps> = ({ title, items, theme, className }) => (
   <StyledCard
     theme={theme}
-    className={`flex flex-col h-full ${className}`}
-    elevation="lg"
+    className={`flex flex-col h-full p-8 ${className}`}
+    elevation="md"
   >
     <div className="flex items-center gap-3 mb-8">
       <div 
-        className="w-10 h-10 rounded-xl flex items-center justify-center"
-        style={{ backgroundColor: `${theme.primary}15`, color: theme.primary }}
+        className="w-10 h-10 border-4 border-black flex items-center justify-center bg-[#FF4081] text-white"
       >
-        <Squares2X2IconConst className="w-5 h-5 transition-transform duration-500 group-hover:rotate-45" />
+        <Squares2X2IconConst className="w-5 h-5 transition-transform duration-500 group-hover:rotate-90" />
       </div>
-      <h3 className="text-xl font-bold tracking-tight" style={{ color: theme.glassHeadingColor }}>{title}</h3>
+      <h3 className="text-xl font-black uppercase tracking-tighter">{title}</h3>
     </div>
     <div className="flex flex-wrap gap-2">
       {items.map((skill) => (
         <div
           key={skill.id}
-          className="flex items-center gap-2 px-4 py-2.5 rounded-xl transition-all duration-300 hover:scale-[1.05] border"
-          style={{ 
-            backgroundColor: 'rgba(255,255,255,0.03)', 
-            borderColor: theme.glassBorder,
-            color: theme.glassTextSecondary
-          }}
+          className="flex items-center gap-2 px-4 py-2 text-sm font-black uppercase tracking-widest border-2 border-black bg-white hover:bg-black hover:text-white transition-all cursor-default"
         >
-          {skill.icon && <skill.icon className="w-4 h-4" style={{ color: theme.primary }} />}
-          <span className="text-sm font-semibold">{skill.name}</span>
+          {skill.icon && <skill.icon className="w-4 h-4" />}
+          <span>{skill.name}</span>
         </div>
       ))}
     </div>

@@ -92,12 +92,12 @@ export function UsabilityInterviewIllustration() {
     }, []);
 
     return (
-        <div className={`relative w-full ${isMobile ? 'aspect-[4/5] min-h-[500px]' : 'aspect-[16/10] lg:aspect-[4/3]'} flex items-center justify-center p-4 lg:p-10 bg-card/60 backdrop-blur-sm rounded-[32px] border border-border/40 overflow-hidden`}>
+        <div className={`relative w-full ${isMobile ? 'aspect-[4/5] min-h-[500px]' : 'aspect-[16/10] lg:aspect-[4/3]'} flex items-center justify-center p-4 lg:p-10 bg-card/60   border border-black overflow-hidden`}>
             {/* Background Decor */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.02)_0%,transparent_80%)]" />
 
             {/* Background grid overlay */}
-            <div className="absolute inset-0 overflow-hidden rounded-[32px]">
+            <div className="absolute inset-0 overflow-hidden ">
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_110%)] opacity-20" />
             </div>
 
@@ -110,23 +110,23 @@ export function UsabilityInterviewIllustration() {
                     transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
                 >
                     <div className="relative">
-                        <div className="w-10 h-10 lg:w-16 lg:h-16 rounded-full bg-gradient-to-br from-muted/20 to-transparent border border-border/40 flex items-center justify-center overflow-hidden">
+                        <div className="w-10 h-10 lg:w-16 lg:h-16  bg-gradient-to-br from-muted/20 to-transparent border border-black flex items-center justify-center overflow-hidden">
                             <User className="w-5 h-5 lg:w-8 lg:h-8 text-muted-foreground/60" />
                         </div>
-                        <div className="absolute -top-1 -right-1 w-2.5 h-2.5 lg:w-4 lg:h-4 rounded-full bg-green-500/10 border border-green-500/30 flex items-center justify-center">
-                            <div className="w-1 h-1 lg:w-1.5 lg:h-1.5 rounded-full bg-green-500/80 animate-pulse" />
+                        <div className="absolute -top-1 -right-1 w-2.5 h-2.5 lg:w-4 lg:h-4  bg-green-500/10 border border-green-500/30 flex items-center justify-center">
+                            <div className="w-1 h-1 lg:w-1.5 lg:h-1.5  bg-green-500/80 animate-pulse" />
                         </div>
                     </div>
-                    <div className="px-1.5 lg:px-2 py-0.5 bg-background/60 rounded-full border border-border/40 text-[7px] lg:text-[8px] font-bold text-muted-foreground uppercase tracking-widest">
+                    <div className="px-1.5 lg:px-2 py-0.5 bg-background/60  border border-black text-[7px] lg:text-[8px] font-bold text-muted-foreground uppercase tracking-widest">
                         Tester
                     </div>
                 </motion.div>
 
                 {/* Mobile Device (Middle) */}
-                <div className="relative flex-1 max-w-[140px] lg:max-w-[200px] aspect-[9/18.5] bg-muted/20 rounded-[28px] lg:rounded-[40px] border-[5px] lg:border-[8px] border-foreground/5 overflow-hidden flex flex-col items-stretch">
+                <div className="relative flex-1 max-w-[140px] lg:max-w-[200px] aspect-[9/18.5] bg-muted/20  lg: border-[5px] lg:border-[8px] border-black overflow-hidden flex flex-col items-stretch">
                     {/* Modern Notch (Floating Pill) */}
                     <div className="absolute top-1.5 lg:top-2 inset-x-0 flex justify-center z-30">
-                        <div className="w-8 lg:w-12 h-1 lg:h-1.5 bg-foreground/20 rounded-full backdrop-blur-md" />
+                        <div className="w-8 lg:w-12 h-1 lg:h-1.5 bg-foreground/20  " />
                     </div>
 
                     <div className="flex-1 bg-background/40 flex flex-col relative overflow-hidden">
@@ -139,18 +139,18 @@ export function UsabilityInterviewIllustration() {
                                     exit={{ opacity: 0 }}
                                     className="absolute inset-x-0 top-0 p-3 lg:p-5 flex flex-col gap-3 lg:gap-5"
                                 >
-                                    <div className="h-4 lg:h-5 w-2/3 bg-muted/40 rounded-md" />
+                                    <div className="h-4 lg:h-5 w-2/3 bg-muted/40 " />
                                     <div className="space-y-4">
-                                        <div className="h-24 lg:h-36 w-full bg-muted/20 rounded-xl border border-border/40 flex items-center justify-center overflow-hidden relative">
+                                        <div className="h-24 lg:h-36 w-full bg-muted/20  border border-black flex items-center justify-center overflow-hidden relative">
                                             <div className="w-full h-full bg-gradient-to-br from-primary/5 to-transparent" />
                                         </div>
                                         <div className="space-y-3">
-                                            <div className="h-1.5 w-full bg-muted/40 rounded-full" />
-                                            <div className="h-1.5 w-full bg-muted/40 rounded-full" />
-                                            <div className="h-1.5 w-2/3 bg-muted/40 rounded-full" />
+                                            <div className="h-1.5 w-full bg-muted/40 " />
+                                            <div className="h-1.5 w-full bg-muted/40 " />
+                                            <div className="h-1.5 w-2/3 bg-muted/40 " />
                                         </div>
                                         {[1, 2, 3].map(i => (
-                                            <div key={i} className="h-24 lg:h-36 w-full bg-muted/10 rounded-xl border border-border/10" />
+                                            <div key={i} className="h-24 lg:h-36 w-full bg-muted/10  border border-black" />
                                         ))}
                                     </div>
                                 </motion.div>
@@ -162,13 +162,13 @@ export function UsabilityInterviewIllustration() {
                                     exit={{ opacity: 0, x: -20 }}
                                     className="absolute inset-0 p-3 lg:p-5 flex flex-col gap-4 lg:gap-5"
                                 >
-                                    <div className="h-4 lg:h-6 w-3/4 bg-primary/20 rounded-md" />
+                                    <div className="h-4 lg:h-6 w-3/4 bg-primary/20 " />
                                     <div className="grid grid-cols-2 gap-2 lg:gap-3">
-                                        <div className="h-16 lg:h-20 bg-muted/20 rounded-lg border border-border/40" />
-                                        <div className="h-16 lg:h-20 bg-muted/20 rounded-lg border border-border/40" />
+                                        <div className="h-16 lg:h-20 bg-muted/20  border border-black" />
+                                        <div className="h-16 lg:h-20 bg-muted/20  border border-black" />
                                     </div>
-                                    <div className="flex-1 bg-muted/10 rounded-xl border border-border/10 p-2">
-                                        <div className="h-full w-full bg-gradient-to-t from-primary/5 to-transparent rounded-lg" />
+                                    <div className="flex-1 bg-muted/10  border border-black p-2">
+                                        <div className="h-full w-full bg-gradient-to-t from-primary/5 to-transparent " />
                                     </div>
                                 </motion.div>
                             )}
@@ -186,9 +186,9 @@ export function UsabilityInterviewIllustration() {
                                     className="absolute z-40 pointer-events-none"
                                     style={{ left: `${interactionPoint.x}%`, top: `${interactionPoint.y}%` }}
                                 >
-                                    <div className="w-8 h-8 lg:w-10 lg:h-10 -translate-x-1/2 -translate-y-1/2 bg-red-400/20 rounded-full border border-red-400/40" />
-                                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-red-400 rounded-full shadow-[0_0_8px_rgba(248,113,113,0.8)]" />
-                                    <div className="absolute top-4 lg:top-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-red-500 text-[5px] lg:text-[6px] px-1 py-0.5 rounded font-black uppercase tracking-tighter">
+                                    <div className="w-8 h-8 lg:w-10 lg:h-10 -translate-x-1/2 -translate-y-1/2 bg-red-400/20  border border-red-400/40" />
+                                    <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-1.5 h-1.5 bg-red-400  shadow-[0_0_8px_rgba(248,113,113,0.8)]" />
+                                    <div className="absolute top-4 lg:top-6 left-1/2 -translate-x-1/2 whitespace-nowrap bg-red-500 text-[5px] lg:text-[6px] px-1 py-0.5  font-black uppercase tracking-tighter">
                                         DEAD TAP
                                     </div>
                                 </motion.div>
@@ -209,7 +209,7 @@ export function UsabilityInterviewIllustration() {
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: -10, scale: 0.95 }}
                                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                                className={`absolute bottom-2 inset-x-0 mx-auto max-w-[140px] lg:max-w-[180px] p-2 lg:p-2.5 bg-primary/10 backdrop-blur-md rounded-xl lg:rounded-2xl flex flex-col gap-0.5 shadow-none transition-colors duration-500`}
+                                className={`absolute bottom-2 inset-x-0 mx-auto max-w-[140px] lg:max-w-[180px] p-2 lg:p-2.5 bg-primary/10   lg: flex flex-col gap-0.5 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-colors duration-500`}
                             >
                                 <div className="flex items-center gap-1">
                                     <Sparkles className={`w-2 h-2 lg:w-2.5 lg:h-2.5 ${activeStage === 1 ? 'text-red-400/60' : 'text-primary'}`} />
@@ -245,7 +245,7 @@ export function UsabilityInterviewIllustration() {
                                 animate={{ opacity: 1, y: 0, scale: 1 }}
                                 exit={{ opacity: 0, y: 5, scale: 0.98 }}
                                 transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                                className="absolute top-2 inset-x-0 mx-auto max-w-[160px] lg:max-w-[200px] p-2.5 lg:p-3.5 bg-background/95 rounded-xl lg:rounded-2xl flex flex-col gap-1 justify-center shadow-[0_4px_30px_-10px_rgba(var(--primary-rgb),0.1)]"
+                                className="absolute top-2 inset-x-0 mx-auto max-w-[160px] lg:max-w-[200px] p-2.5 lg:p-3.5 bg-background/95  lg: flex flex-col gap-1 justify-center shadow-[0_4px_30px_-10px_rgba(var(--primary-rgb),0.1)]"
                             >
                                 <div className="flex items-center gap-1.5">
                                     <MessageCircle className="w-2 h-2 lg:w-2.5 lg:h-2.5 text-primary" />
@@ -258,7 +258,7 @@ export function UsabilityInterviewIllustration() {
                                     <motion.div
                                         initial={{ opacity: 0 }}
                                         animate={{ opacity: 1 }}
-                                        className="flex items-center gap-1 pt-1 lg:pt-1.5 border-t border-border/40"
+                                        className="flex items-center gap-1 pt-1 lg:pt-1.5 border-t border-black"
                                     >
                                         <Zap className={`w-1.5 h-1.5 lg:w-2 lg:h-2 fill-current animate-pulse ${activeStage === 1 ? 'text-red-400' : 'text-primary'}`} />
                                         <span className={`text-[5px] lg:text-[6px] font-black tracking-tighter uppercase whitespace-nowrap ${activeStage === 1 ? 'text-red-400' : 'text-primary'}`}>

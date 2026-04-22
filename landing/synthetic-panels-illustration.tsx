@@ -19,8 +19,8 @@ export function SyntheticPanelsIllustration() {
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_50%,hsl(var(--primary)/0.03)_0%,transparent_70%)] pointer-events-none" />
 
             {/* Ambient Orbital Rings - Very subtle now without hub */}
-            <div className="absolute inset-0 border border-primary/[0.02] rounded-full scale-[1.1]" />
-            <div className="absolute inset-16 border border-primary/[0.01] rounded-full" />
+            <div className="absolute inset-0 border border-black/[0.02]  scale-[1.1]" />
+            <div className="absolute inset-16 border border-black/[0.01] " />
 
             {/* Floating Persona Nodes */}
             {panels.map((panel, idx) => (
@@ -58,7 +58,7 @@ export function SyntheticPanelsIllustration() {
                     <div className="flex flex-col items-center gap-4 group">
                         {/* Persona Card */}
                         <motion.div
-                            className="w-24 h-24 rounded-[2rem] bg-background border border-primary/10 flex flex-col items-center justify-center gap-1 transition-colors hover:border-primary/30"
+                            className="w-24 h-24  bg-background border border-black flex flex-col items-center justify-center gap-1 transition-colors hover:border-black"
                             whileHover={{ scale: 1.05 }}
                         >
                             <div className={cn("mb-1", panel.color)}>
@@ -71,7 +71,7 @@ export function SyntheticPanelsIllustration() {
 
                             {/* Active Point */}
                             <div className="absolute top-3 right-3 flex items-center gap-1">
-                                <div className="w-1 h-1 rounded-full bg-green-500 animate-pulse" />
+                                <div className="w-1 h-1  bg-green-500 animate-pulse" />
                             </div>
                         </motion.div>
 

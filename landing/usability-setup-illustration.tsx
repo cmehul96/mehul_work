@@ -41,12 +41,12 @@ export function UsabilitySetupIllustration() {
     }, []);
 
     return (
-        <div className={`relative w-full ${isMobile ? 'aspect-square min-h-[450px]' : 'aspect-[16/10] lg:aspect-[4/3]'} flex items-center justify-center p-4 lg:p-10 bg-card/60 backdrop-blur-sm rounded-[32px] border border-border/40 overflow-hidden`}>
+        <div className={`relative w-full ${isMobile ? 'aspect-square min-h-[450px]' : 'aspect-[16/10] lg:aspect-[4/3]'} flex items-center justify-center p-4 lg:p-10 bg-card/60   border border-black overflow-hidden`}>
             {/* Background Decor */}
             <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_30%,hsl(var(--primary)/0.02)_0%,transparent_70%)]" />
 
             {/* Background grid overlay */}
-            <div className="absolute inset-0 overflow-hidden rounded-[32px]">
+            <div className="absolute inset-0 overflow-hidden ">
                 <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_110%)] opacity-20" />
             </div>
 
@@ -54,11 +54,11 @@ export function UsabilitySetupIllustration() {
 
                 {/* TOP: Input Status */}
                 <motion.div
-                    className="flex items-center gap-3 px-4 py-2 bg-background/40 border border-primary/20 rounded-full backdrop-blur-sm"
+                    className="flex items-center gap-3 px-4 py-2 bg-background/40 border border-black  "
                     animate={{ scale: [1, 1.02, 1] }}
                     transition={{ duration: 4, repeat: Infinity }}
                 >
-                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                    <div className="w-2 h-2  bg-primary animate-pulse" />
                     <span className="text-[10px] font-bold text-primary tracking-widest uppercase">Figma Link Connected</span>
                     <div className="w-px h-3 bg-primary/20 mx-1" />
                     <span className="text-[10px] font-medium text-foreground/40 font-mono">figma.com/file/genesis_v2...</span>
@@ -85,22 +85,22 @@ export function UsabilitySetupIllustration() {
                                             }}
                                             exit={{ opacity: 0, scale: 0.8 }}
                                             transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                                            className="absolute inset-0 bg-background/80 rounded-xl overflow-hidden"
+                                            className="absolute inset-0 bg-background/80  overflow-hidden"
                                         >
-                                            <div className="absolute top-0 inset-x-0 h-6 bg-muted/20 border-b border-border/40 flex items-center px-2 justify-between">
+                                            <div className="absolute top-0 inset-x-0 h-6 bg-muted/20 border-b border-black flex items-center px-2 justify-between">
                                                 <div className="flex gap-1">
-                                                    <div className="w-1 h-1 rounded-full bg-muted/40" />
-                                                    <div className="w-1 h-1 rounded-full bg-muted/40" />
+                                                    <div className="w-1 h-1  bg-muted/40" />
+                                                    <div className="w-1 h-1  bg-muted/40" />
                                                 </div>
                                                 <span className="text-[6px] font-bold text-muted-foreground/40 uppercase">Screen {i + 1}</span>
                                             </div>
                                             <div className="p-3 pt-8 space-y-2">
-                                                <div className="h-1.5 w-3/4 bg-muted/20 rounded" />
+                                                <div className="h-1.5 w-3/4 bg-muted/20 " />
                                                 <div className="grid grid-cols-2 gap-2">
-                                                    <div className="h-12 bg-primary/10 rounded" />
-                                                    <div className="h-12 bg-primary/10 rounded" />
+                                                    <div className="h-12 bg-primary/10 " />
+                                                    <div className="h-12 bg-primary/10 " />
                                                 </div>
-                                                <div className="h-1 w-full bg-muted/10 rounded" />
+                                                <div className="h-1 w-full bg-muted/10 " />
                                             </div>
                                             {/* AI Scan Overlay */}
                                             {stage === 0 && i === scannedScreens - 1 && (
@@ -123,7 +123,7 @@ export function UsabilitySetupIllustration() {
 
                             {/* Progress Indicator Card */}
                             <motion.div
-                                className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-background/80 backdrop-blur-sm px-3 py-1.5 rounded-lg z-[50] flex items-center gap-2"
+                                className="absolute -bottom-4 left-1/2 -translate-x-1/2 bg-background/80  px-3 py-1.5  z-[50] flex items-center gap-2"
                                 animate={{ y: [0, -2, 0] }}
                             >
                                 <Search className="w-3 h-3 text-primary" />
@@ -155,12 +155,12 @@ export function UsabilitySetupIllustration() {
 
                                     <div className="space-y-2">
                                         <motion.div
-                                            className="bg-primary/10 p-2.5 rounded-xl flex items-center gap-3"
+                                            className="bg-primary/10 p-2.5  flex items-center gap-3"
                                             initial={{ x: -10, opacity: 0 }}
                                             animate={{ x: 0, opacity: 1 }}
                                             transition={{ delay: 0.5 }}
                                         >
-                                            <div className="w-8 h-8 rounded-lg bg-primary/20 flex items-center justify-center text-primary">
+                                            <div className="w-8 h-8  bg-primary/20 flex items-center justify-center text-primary">
                                                 <FileText className="w-4 h-4" />
                                             </div>
                                             <div className="flex-1">
@@ -171,12 +171,12 @@ export function UsabilitySetupIllustration() {
                                         </motion.div>
 
                                         <motion.div
-                                            className="bg-muted/10 p-2.5 rounded-xl flex items-center gap-3"
+                                            className="bg-muted/10 p-2.5  flex items-center gap-3"
                                             initial={{ x: -10, opacity: 0 }}
                                             animate={{ x: 0, opacity: 1 }}
                                             transition={{ delay: 0.8 }}
                                         >
-                                            <div className="w-8 h-8 rounded-lg bg-muted/20 flex items-center justify-center text-muted-foreground">
+                                            <div className="w-8 h-8  bg-muted/20 flex items-center justify-center text-muted-foreground">
                                                 <MessageSquare className="w-4 h-4" />
                                             </div>
                                             <div className="flex-1">
@@ -196,11 +196,11 @@ export function UsabilitySetupIllustration() {
                                     className="flex flex-col items-center gap-4 py-8"
                                 >
                                     <div className="relative">
-                                        <div className="w-14 h-14 rounded-2xl bg-primary/5 border border-dashed border-primary/20 flex items-center justify-center">
+                                        <div className="w-14 h-14  bg-primary/5 border border-black border-black flex items-center justify-center">
                                             <Layout className="w-6 h-6 text-primary/40" />
                                         </div>
                                         <motion.div
-                                            className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-background border border-primary/20 flex items-center justify-center"
+                                            className="absolute -top-1 -right-1 w-4 h-4  bg-background border border-black flex items-center justify-center"
                                             animate={{ rotate: 360 }}
                                             transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
                                         >
@@ -220,15 +220,15 @@ export function UsabilitySetupIllustration() {
 
                 {/* BOTTOM Progress Status */}
                 {!isMobile && (
-                    <div className="w-full flex justify-center items-center pt-6 border-t border-border/20">
+                    <div className="w-full flex justify-center items-center pt-6 border-t border-black">
                         <div className="flex items-center gap-6">
                             <div className="flex items-center gap-2">
-                                <div className={`w-1.5 h-1.5 rounded-full ${stage === 0 ? 'bg-primary' : 'bg-primary/30'}`} />
+                                <div className={`w-1.5 h-1.5  ${stage === 0 ? 'bg-primary' : 'bg-primary/30'}`} />
                                 <span className={`text-[8px] font-bold uppercase tracking-widest ${stage === 0 ? 'text-primary' : 'text-muted-foreground/40'}`}>Extraction</span>
                             </div>
                             <ArrowRight className="w-3 h-3 text-muted-foreground/20" />
                             <div className="flex items-center gap-2">
-                                <div className={`w-1.5 h-1.5 rounded-full ${stage === 1 ? 'bg-primary' : 'bg-primary/30'}`} />
+                                <div className={`w-1.5 h-1.5  ${stage === 1 ? 'bg-primary' : 'bg-primary/30'}`} />
                                 <span className={`text-[8px] font-bold uppercase tracking-widest ${stage === 1 ? 'text-primary' : 'text-muted-foreground/40'}`}>Task & Questionnaire</span>
                             </div>
                         </div>

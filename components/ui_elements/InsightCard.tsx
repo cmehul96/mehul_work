@@ -1,7 +1,7 @@
 
 import React from 'react';
 import { ProjectThemeColors } from '../../theme';
-import StyledCard from '../GlassCard'; 
+import StyledCard from '../PixelCard';
 import Paragraph from './Paragraph';
 import QuoteBlock from './QuoteBlock';
 import { LightBulbIcon } 
@@ -37,7 +37,7 @@ const InsightCard: React.FC<InsightCardProps> = ({ title, description, quote, th
     >
         <h3 className="text-xl md:text-2xl font-semibold mb-3.5 flex items-center" style={{ color: theme.glassHeadingColor }}>
             {(icon || typeof index === 'number') && (
-                 <span className="mr-3 p-2.5 rounded-lg" style={{backgroundColor: theme.primaryContainer, color: theme.onPrimaryContainer}}>
+                 <span className="mr-3 p-2.5 " style={{backgroundColor: theme.primaryContainer, color: theme.onPrimaryContainer}}>
                     {displayIcon}
                 </span>
             )}

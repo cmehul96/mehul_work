@@ -47,14 +47,14 @@ const GoogleSearchGenZProjectDetail: React.FC<GoogleSearchGenZProjectDetailProps
         <img
           src={project.imageUrl}
           alt={`Showcase image for ${project.title}`}
-          className="w-full h-auto object-cover rounded-xl shadow-lg"
+          className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
           style={{ maxHeight: '480px', border: `1px solid ${theme.outlineVariant}` }}
           loading="lazy"
         />
         {project.tags && project.tags.length > 0 && (
-          <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4 flex flex-wrap gap-2 bg-black/30 backdrop-blur-sm p-2 md:p-3 rounded-lg">
+          <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4 flex flex-wrap gap-2 bg-black/30  p-2 md:p-3 ">
             {project.tags.slice(0, 3).map((tag, index) => (
-              <span key={index} className="px-3 py-1.5 text-xs rounded-full font-medium" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
+              <span key={index} className="px-3 py-1.5 text-xs  font-medium" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
                 {tag}
               </span>
             ))}
