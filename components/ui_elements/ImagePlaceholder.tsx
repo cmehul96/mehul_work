@@ -11,7 +11,7 @@ interface ImagePlaceholderProps {
 
 const ImagePlaceholder: React.FC<ImagePlaceholderProps> = ({label = "Image Placeholder", theme, className=""}) => (
   <div 
-    className={`w-full h-60 md:h-72 lg:h-80 flex flex-col items-center justify-center rounded-xl p-4 my-6 md:my-8 ${className}`}
+    className={`w-full h-60 md:h-72 lg:h-80 flex flex-col items-center justify-center  p-4 my-6 md:my-8 ${className}`}
     style={{
         backgroundColor: theme.imagePlaceholderBackground, 
         border: `2px dashed ${theme.outlineVariant}`, // Changed from theme.glassBorder

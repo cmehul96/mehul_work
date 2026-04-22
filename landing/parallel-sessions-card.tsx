@@ -22,7 +22,7 @@ export function ParallelSessionsCard() {
         {bars.map((height, i) => (
           <motion.div
             key={i}
-            className="w-0.5 rounded-full bg-gradient-to-t from-primary/40 to-primary"
+            className="w-0.5  bg-gradient-to-t from-primary/40 to-primary"
             style={{ height: `${height * 1.5}px` }}
             animate={isActive ? {
               scaleY: [1, 1.8, 0.6, 1.4, 1],
@@ -67,7 +67,7 @@ export function ParallelSessionsCard() {
           ease: "easeOut"
         }}
       >
-        <div className="bg-primary/20 backdrop-blur-sm rounded-2xl p-2 border border-primary/30">
+        <div className="bg-primary/20   p-2 border border-black">
           <MessageCircle className="w-3 h-3 text-primary" />
         </div>
       </motion.div>
@@ -98,8 +98,8 @@ export function ParallelSessionsCard() {
           transition={{ duration: 0.3 }}
         >
           {/* Main card */}
-          <div className={`relative bg-card/50 backdrop-blur-sm rounded-3xl ${isMobile ? 'p-2' : 'p-5'}`}>
-            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent rounded-3xl opacity-50" />
+          <div className={`relative bg-card/50   ${isMobile ? 'p-2' : 'p-5'}`}>
+            <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent  opacity-50" />
             <div className="relative">
               <ForesightMascot
                 isVisible={true}
@@ -127,12 +127,12 @@ export function ParallelSessionsCard() {
           transition={{ duration: 0.3 }}
         >
           {/* Main card */}
-          <div className="relative bg-transparent backdrop-blur-sm rounded-xl px-4 py-3">
+          <div className="relative bg-transparent   px-4 py-3">
             <div className="flex items-center gap-3">
               <div className="relative">
                 {/* Animated ring */}
                 <motion.div
-                  className="absolute inset-0 rounded-full bg-gradient-to-br from-primary/30 to-primary/10"
+                  className="absolute inset-0  bg-gradient-to-br from-primary/30 to-primary/10"
                   animate={{
                     scale: [1, 1.2, 1],
                     opacity: [0.5, 0.2, 0.5],
@@ -143,7 +143,7 @@ export function ParallelSessionsCard() {
                     ease: "easeInOut"
                   }}
                 />
-                <div className={`relative ${isMobile ? 'w-6 h-6' : 'w-10 h-10'} rounded-full bg-gradient-to-br from-primary/20 via-primary/10 to-primary/5 flex items-center justify-center`}>
+                <div className={`relative ${isMobile ? 'w-6 h-6' : 'w-10 h-10'}  bg-gradient-to-br from-primary/20 via-primary/10 to-primary/5 flex items-center justify-center`}>
                   <User className={`${isMobile ? 'w-3 h-3' : 'w-5 h-5'} text-primary`} />
                 </div>
               </div>
@@ -151,7 +151,7 @@ export function ParallelSessionsCard() {
                 <div className={`${isMobile ? 'text-[8px]' : 'text-xs'} font-semibold text-foreground truncate`}>{userName}</div>
                 <div className={`${isMobile ? 'text-[7px]' : 'text-[10px]'} text-muted-foreground flex items-center gap-1 mt-0.5`}>
                   <motion.div
-                    className="w-1.5 h-1.5 rounded-full bg-green-500"
+                    className="w-1.5 h-1.5  bg-green-500"
                     animate={{
                       opacity: [1, 0.5, 1],
                     }}
@@ -173,7 +173,7 @@ export function ParallelSessionsCard() {
   return (
     <div className={`relative w-full h-full ${isMobile ? 'min-h-[350px] py-4' : 'min-h-[500px]'} flex items-center justify-center px-4`}>
       {/* Animated background grid */}
-      <div className="absolute inset-0 overflow-hidden rounded-3xl">
+      <div className="absolute inset-0 overflow-hidden ">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_110%)] opacity-20" />
       </div>
 

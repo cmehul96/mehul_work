@@ -31,15 +31,15 @@ const Hero: React.FC<HeroProps> = ({ name, title, tagline, briefIntro, contactLi
           <div className="space-y-6">
             <h1 className="text-6xl sm:text-7xl md:text-8xl lg:text-9xl font-black tracking-tight leading-[0.9]">
               <span
-                className="block"
-                style={{ color: theme.headingColor }}
+                className="block uppercase tracking-tighter"
+                style={{ color: 'black' }}
               >
                 {name}
               </span>
             </h1>
             <p
-              className="text-2xl sm:text-3xl md:text-4xl font-semibold tracking-tight"
-              style={{ color: theme.primary }}
+              className="text-2xl sm:text-3xl md:text-4xl font-black tracking-tighter uppercase"
+              style={{ color: '#4285F4' }}
             >
               {title}
             </p>
@@ -47,7 +47,7 @@ const Hero: React.FC<HeroProps> = ({ name, title, tagline, briefIntro, contactLi
 
           <div className="max-w-2xl mx-auto">
             {tagline && (
-              <p className="text-lg md:text-xl leading-relaxed opacity-80" style={{ color: theme.textColorPrimary }}>
+              <p className="text-lg md:text-xl leading-relaxed font-bold opacity-80" style={{ color: 'black' }}>
                 {tagline}
               </p>
             )}
@@ -64,12 +64,12 @@ const Hero: React.FC<HeroProps> = ({ name, title, tagline, briefIntro, contactLi
                 href={link.href}
                 target={link.target || undefined}
                 rel={link.target ? "noopener noreferrer" : undefined}
-                className="flex items-center gap-2 text-sm font-bold uppercase tracking-widest transition-all duration-300 hover:tracking-[0.2em]"
+                className="flex items-center gap-2 text-sm font-black uppercase tracking-widest transition-all duration-300 hover:tracking-[0.2em]"
                 style={{ 
-                  color: theme.textColorSecondary,
+                  color: 'black',
                  }}
-                onMouseEnter={(e) => e.currentTarget.style.color = theme.primary}
-                onMouseLeave={(e) => e.currentTarget.style.color = theme.textColorSecondary}
+                onMouseEnter={(e) => e.currentTarget.style.color = '#4285F4'}
+                onMouseLeave={(e) => e.currentTarget.style.color = 'black'}
               >
                 <link.icon className="h-4 w-4" /> {link.text}
               </a>
@@ -83,11 +83,11 @@ const Hero: React.FC<HeroProps> = ({ name, title, tagline, briefIntro, contactLi
                 e.preventDefault();
                 onViewWorkClick();
               }}
-              className="inline-flex items-center px-10 py-5 text-base md:text-lg font-bold rounded-full transition-all duration-500 hover:px-14 active:scale-95 shadow-2xl"
+              className="inline-flex items-center px-10 py-5 text-base md:text-lg font-black uppercase tracking-widest border-4 border-black transition-all hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0"
               style={{
-                background: `linear-gradient(135deg, ${theme.primary}, ${theme.secondary})`,
-                color: theme.onPrimary,
-                boxShadow: `0 20px 40px -10px ${theme.primary}50`,
+                backgroundColor: '#4285F4',
+                color: 'white',
+                boxShadow: '8px 8px 0px 0px rgba(0,0,0,1)',
               }}
             >
               View My Work
@@ -96,16 +96,16 @@ const Hero: React.FC<HeroProps> = ({ name, title, tagline, briefIntro, contactLi
           </div>
 
           <div className="pt-24 w-full flex justify-center">
-            <div className="relative w-full max-w-4xl aspect-[16/9] rounded-3xl overflow-hidden shadow-2xl border border-slate-200/20">
+            <div className="relative w-full max-w-4xl aspect-[16/9] border-4 border-black overflow-hidden" style={{ boxShadow: '16px 16px 0px 0px rgba(0,0,0,1)' }}>
               <img
                 src="https://github.com/cmehul96/Portfolio/blob/main/indi12.jpeg?raw=true"
                 alt="Work preview"
-                className="w-full h-full object-cover"
+                className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent flex items-end p-8">
-                <div className="text-left">
-                  <p className="text-white/60 text-xs font-bold uppercase tracking-widest mb-1">Featured Project</p>
-                  <p className="text-white text-2xl font-bold">Foresite Command Center</p>
+              <div className="absolute inset-0 bg-black/20 flex items-end p-8">
+                <div className="text-left bg-black p-4 border-2 border-white">
+                  <p className="text-white/60 text-[10px] font-black uppercase tracking-widest mb-1">Featured Project</p>
+                  <p className="text-white text-2xl font-black uppercase tracking-tighter">Foresite Command Center</p>
                 </div>
               </div>
             </div>

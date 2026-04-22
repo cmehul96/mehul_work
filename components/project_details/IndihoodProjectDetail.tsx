@@ -1,15 +1,11 @@
-import React, { useState } from 'react';
-import { PortfolioProject, IconProps } from '../../types';
+import React from 'react';
+import { PortfolioProject } from '../../types';
 import { ProjectThemeColors } from '../../theme';
-import StyledCard from '../GlassCard';
 import Paragraph from '../ui_elements/Paragraph';
 import StyledList from '../ui_elements/StyledList';
 import InsightCard from '../ui_elements/InsightCard';
 import SectionHeading from '../ui_elements/SectionHeading';
 import DetailItemCard from '../ui_elements/DetailItemCard';
-import PrivacyOverlay from '../ui_elements/PrivacyOverlay';
-import RedactedText from '../ui_elements/RedactedText'; // Import RedactedText
-
 
 import {
   UserCircleIcon, DocumentTextIcon, CheckBadgeIcon, BeakerIcon,
@@ -18,8 +14,6 @@ import {
   ArrowPathIcon,
   ClockIcon,
   Squares2X2IconConst as Squares2X2Icon,
-  LockClosedIcon, // For unlock button
-  LockOpenIcon,   // For unlock button
 } from '../../constants';
 
 
@@ -29,42 +23,6 @@ interface IndihoodProjectDetailProps {
 }
 
 const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, themeColors: theme }) => {
-  const [isRedacted, setIsRedacted] = useState(true);
-  const [showPasswordPrompt, setShowPasswordPrompt] = useState(false);
-  const [passwordInput, setPasswordInput] = useState('');
-  const [passwordError, setPasswordError] = useState('');
-
-  const CONFIDENTIAL_PASSWORD = "Foresight2025";
-
-  const handleUnlockToggle = () => {
-    if (isRedacted) {
-      setShowPasswordPrompt(true);
-    } else {
-      setIsRedacted(true); // Re-lock the content
-      setPasswordError(''); // Clear any previous error
-    }
-  };
-
-  const handlePasswordSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (passwordInput === CONFIDENTIAL_PASSWORD) {
-      setIsRedacted(false);
-      setShowPasswordPrompt(false);
-      setPasswordInput('');
-      setPasswordError('');
-    } else {
-      setPasswordError('Incorrect password. Please try again.');
-      setPasswordInput('');
-    }
-  };
-
-  const handlePasswordCancel = () => {
-    setShowPasswordPrompt(false);
-    setPasswordInput('');
-    setPasswordError('');
-  };
-
-
   const parseRecruitmentData = (methodologyItems: string[]) => {
     const recruitmentString = methodologyItems.find(item => item.startsWith("RECRUITMENT_TABLE_DATA:"));
     if (!recruitmentString) return { tableData: [], otherMethodologies: methodologyItems };
@@ -154,11 +112,6 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
     "https://github.com/cmehul96/Portfolio/blob/main/indi7.jpeg?raw=true",
   ];
 
-  const generatePicsumUrl = (label: string, width: number = 400, height: number = 400) => {
-    const seed = label.replace(/\s+/g, '_').replace(/[^a-zA-Z0-9_]/g, '');
-    return `https://picsum.photos/seed/${seed}/${width}/${height}`;
-  };
-
   const overallImpactBulletPoints = [
     "Uncovered critical agent needs, directly informing the Avanti platform's strategic redesign and feature prioritization.",
     "Significantly improved operational efficiency by streamlining repayment processes and enabling on-the-spot data entry, reducing manual work.",
@@ -168,99 +121,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
 
   return (
     <article className="mx-auto p-6 md:p-8 lg:p-10">
-      <div className="flex justify-end items-center mb-6 md:mb-8">
-        <button
-          onClick={handleUnlockToggle}
-          className="flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2"
-          style={{
-              backgroundColor: theme.primaryContainer,
-              color: theme.onPrimaryContainer,
-              '--tw-ring-color': theme.primary,
-              '--tw-ring-offset-color': theme.background,
-              boxShadow: theme.shadows.md,
-          } as React.CSSProperties & { '--tw-ring-color': string; '--tw-ring-offset-color': string; }}
-          onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = theme.primary;
-              e.currentTarget.style.color = theme.onPrimary;
-          }}
-          onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = theme.primaryContainer;
-              e.currentTarget.style.color = theme.onPrimaryContainer;
-          }}
-          aria-label={isRedacted ? "Reveal confidential content" : "Hide confidential content"}
-          aria-pressed={!isRedacted}
-        >
-          {isRedacted ? (
-            <>
-              <LockClosedIcon className="w-4 h-4 mr-2" />
-              Unlock Project
-            </>
-          ) : (
-            <>
-              <LockOpenIcon className="w-4 h-4 mr-2" />
-              Lock Project
-            </>
-          )}
-        </button>
-      </div>
-
-      {showPasswordPrompt && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <StyledCard
-            theme={theme}
-            elevation="xl"
-            className="w-full max-w-md"
-            style={{
-                backgroundColor: theme.surfaceContainerLowest, 
-            }}
-          >
-            <form onSubmit={handlePasswordSubmit}>
-              <h3 className="text-xl font-semibold mb-4" style={{color: theme.glassHeadingColor}}>Enter Password</h3>
-              <p className="text-sm mb-4" style={{color: theme.glassTextSecondary}}>To view confidential details, please enter the password.</p>
-              
-              <input
-                type="password"
-                value={passwordInput}
-                onChange={(e) => setPasswordInput(e.target.value)}
-                placeholder="Password"
-                className="w-full px-4 py-2.5 border rounded-lg mb-4 focus:ring-2 focus:outline-none text-base"
-                style={{
-                    borderColor: passwordError ? theme.secondary : theme.outline, 
-                    color: theme.onSurface,
-                    backgroundColor: theme.surfaceBright,
-                    '--tw-ring-color': theme.primary,
-                } as React.CSSProperties & { '--tw-ring-color': string}}
-                aria-label="Password input"
-                autoFocus
-              />
-              {passwordError && <p className="text-sm mb-4" style={{ color: theme.secondary }}>{passwordError}</p>}
-              <div className="flex justify-end space-x-3">
-                <button
-                  type="button"
-                  onClick={handlePasswordCancel}
-                  className="px-5 py-2.5 text-sm font-medium rounded-lg transition-colors"
-                  style={{ backgroundColor: theme.surfaceContainerHigh, color: theme.onSurfaceVariant }}
-                  onMouseEnter={(e) => e.currentTarget.style.opacity = '0.8'}
-                  onMouseLeave={(e) => e.currentTarget.style.opacity = '1'}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 text-sm font-medium rounded-lg transition-colors"
-                  style={{ backgroundColor: theme.primary, color: theme.onPrimary }}
-                  onMouseEnter={(e) => e.currentTarget.style.backgroundColor = theme.secondary }
-                  onMouseLeave={(e) => e.currentTarget.style.backgroundColor = theme.primary }
-                >
-                  Unlock
-                </button>
-              </div>
-            </form>
-          </StyledCard>
-        </div>
-      )}
-
-      <header className="mb-10 md:mb-14 text-center"> {/* Removed pt-4 as spacing is now handled by button's margin-bottom */}
+      <header className="mb-10 md:mb-14 text-center">
         <h1 className="text-4xl sm:text-5xl md:text-6xl font-extrabold mb-4 tracking-tighter" style={{color: theme.headingColor}}>
           {project.title}
         </h1>
@@ -273,16 +134,16 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
             <img
               src={project.imageUrl} 
               alt={`Showcase image for ${project.title}`}
-              className="w-full h-auto object-cover rounded-xl shadow-lg"
+              className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
               style={{ maxHeight: '480px', border: `1px solid ${theme.outlineVariant}` }}
               loading="lazy"
             />
             {project.tags && project.tags.length > 0 && (
-              <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4 flex flex-wrap gap-2 bg-black/30 backdrop-blur-sm p-2 md:p-3 rounded-lg">
+              <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4 flex flex-wrap gap-2 bg-black/30  p-2 md:p-3 ">
                 {project.tags.slice(0, 3).map((tag, index) => (
                   <span
                     key={index}
-                    className="px-3 py-1.5 text-xs rounded-full font-medium"
+                    className="px-3 py-1.5 text-xs  font-medium"
                     style={{backgroundColor: theme.primary, color: theme.onPrimary}}
                   >
                     {tag}
@@ -311,8 +172,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
             className="h-full"
           >
             <div className="relative w-full aspect-video">
-              <img src="https://github.com/cmehul96/Portfolio/blob/main/indi13.jpg?raw=true" alt="Efficiency Boost Visual" className="w-full h-full object-cover rounded-md"/>
-              <PrivacyOverlay theme={theme} />
+              <img src="https://github.com/cmehul96/Portfolio/blob/main/indi13.jpg?raw=true" alt="Efficiency Boost Visual" className="w-full h-full object-cover "/>
             </div>
           </DetailItemCard>
           <DetailItemCard
@@ -327,8 +187,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
             className="h-full"
           >
             <div className="relative w-full aspect-video">
-              <img src="https://github.com/cmehul96/Portfolio/blob/main/indi11.jpg?raw=true" alt="New Agent Dashboard Homepage" className="w-full h-full object-cover rounded-md"/>
-              <PrivacyOverlay theme={theme} />
+              <img src="https://github.com/cmehul96/Portfolio/blob/main/indi11.jpg?raw=true" alt="New Agent Dashboard Homepage" className="w-full h-full object-cover "/>
             </div>
           </DetailItemCard>
         </div>
@@ -361,7 +220,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
           <img
             src="https://github.com/cmehul96/Portfolio/blob/main/indi1.jpeg?raw=true"
             alt="Indihood - Empowering Microfinance"
-            className="w-full md:w-10/12 lg:w-9/12 h-auto object-cover rounded-lg shadow-md"
+            className="w-full md:w-10/12 lg:w-9/12 h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
             style={{ border: `1px solid ${theme.imageBorderColor}` }}
             loading="lazy"
           />
@@ -382,7 +241,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
             <img
                 src="https://github.com/cmehul96/Portfolio/blob/main/indi2.jpeg?raw=true"
                 alt="App Screenshot - New Loan Application (Existing)"
-                className="w-full md:w-10/12 lg:w-9/12 h-auto object-contain rounded-lg shadow-md"
+                className="w-full md:w-10/12 lg:w-9/12 h-auto object-contain  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                 style={{ border: `1px solid ${theme.imageBorderColor}` }}
                 loading="lazy"
             />
@@ -427,7 +286,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
                   <img
                     src={method.imageUrl}
                     alt={method.imageLabel}
-                    className="!my-0 w-full aspect-square object-cover rounded-md"
+                    className="!my-0 w-full aspect-square object-cover "
                     style={{ border: `1px solid ${theme.imageBorderColor}` }}
                     loading="lazy"
                   />
@@ -451,7 +310,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
         </Paragraph>
         {avantiRecruitmentData.length > 0 && (
           <div
-            className="mt-6 md:mt-8 overflow-x-auto p-1 rounded-lg"
+            className="mt-6 md:mt-8 overflow-x-auto p-1 "
             style={{
                 backgroundColor: theme.surfaceContainer, 
                 border: `1px solid ${theme.outlineVariant}`,
@@ -495,14 +354,14 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
             <InsightCard
                 key={`insight-${index}`}
                 index={index}
-                description={<RedactedText text={insightText} isRedacted={isRedacted} />}
+                description={insightText}
                 theme={theme}
                 icon={<LightBulbIcon />}
             >
               <img
-                src={coreInsightImageUrls[index] || generatePicsumUrl(`Visual for Insight ${index + 1}`)}
+                src={coreInsightImageUrls[index] || `https://picsum.photos/seed/insight${index}/400/300`}
                 alt={`Visual for Insight ${index + 1}`}
-                className="!my-0 w-full object-cover rounded-md aspect-video"
+                className="!my-0 w-full object-cover  aspect-video"
                 style={{ border: `1px solid ${theme.imageBorderColor}` }}
                 loading="lazy"
               />
@@ -519,10 +378,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
             Brainstorming & Strategic Impact
         </SectionHeading>
         <Paragraph theme={pageContextTheme} variant="primary" className="mb-6">
-            <RedactedText
-                text="Based on the research insights, collaborative brainstorming sessions led to proposals for two key areas of improvement aimed at significantly enhancing agent efficiency and platform utility."
-                isRedacted={isRedacted}
-            />
+            Based on the research insights, collaborative brainstorming sessions led to proposals for two key areas of improvement aimed at significantly enhancing agent efficiency and platform utility.
         </Paragraph>
         <div className="space-y-8 md:space-y-10">
             {brainstormingAreas.map((area, areaIndex) => (
@@ -535,7 +391,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
                     <h4 className="text-xl md:text-2xl font-semibold mb-3" style={{color: theme.glassHeadingColor}}>{area.title}</h4>
                     <div className="flex flex-wrap gap-2.5 mb-6">
                         {area.tags.map(tag => (
-                            <span key={tag} className="px-3 py-1.5 text-xs sm:text-sm font-medium rounded-full" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>{tag}</span>
+                            <span key={tag} className="px-3 py-1.5 text-xs sm:text-sm font-medium " style={{backgroundColor: theme.primary, color: theme.onPrimary}}>{tag}</span>
                         ))}
                     </div>
                     <div className="grid md:grid-cols-2 gap-5 md:gap-6">
@@ -544,9 +400,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
                             title={area.oldApproach.title}
                             description={
                                 <StyledList
-                                    items={area.oldApproach.descriptionItems.map((item, i) =>
-                                        <RedactedText key={i} text={item} isRedacted={isRedacted} />
-                                    )}
+                                    items={area.oldApproach.descriptionItems}
                                     theme={theme}
                                     paragraphVariant="secondary"
                                 />
@@ -558,11 +412,10 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
                                 <img
                                   src={area.oldApproach.imageUrl}
                                   alt={area.oldApproach.imageLabel}
-                                  className="w-full h-full object-cover rounded-md"
+                                  className="w-full h-full object-cover "
                                   style={{ border: `1px solid ${theme.imageBorderColor}` }}
                                   loading="lazy"
                                 />
-                                <PrivacyOverlay theme={theme} />
                             </div>
                         </DetailItemCard>
                         <DetailItemCard
@@ -570,9 +423,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
                             title={area.newProposal.title}
                             description={
                                 <StyledList
-                                    items={area.newProposal.descriptionItems.map((item, i) =>
-                                        <RedactedText key={i} text={item} isRedacted={isRedacted} />
-                                    )}
+                                    items={area.newProposal.descriptionItems}
                                     theme={theme}
                                     paragraphVariant="secondary"
                                 />
@@ -585,11 +436,10 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
                                 <img
                                   src={area.newProposal.imageUrl}
                                   alt={area.newProposal.imageLabel}
-                                  className="w-full h-full object-cover rounded-md"
+                                  className="w-full h-full object-cover "
                                   style={{ border: `1px solid ${theme.onSecondaryContainer}` }}
                                   loading="lazy"
                                 />
-                                <PrivacyOverlay theme={theme} />
                             </div>
                         </DetailItemCard>
                     </div>
@@ -606,9 +456,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
             Overall Impact
         </SectionHeading>
         <StyledList
-            items={overallImpactBulletPoints.map((item, i) =>
-                <RedactedText key={i} text={item} isRedacted={isRedacted} />
-            )}
+            items={overallImpactBulletPoints}
             theme={pageContextTheme}
             paragraphVariant="primary"
             className="my-5 md:my-6"
@@ -616,7 +464,7 @@ const IndihoodProjectDetail: React.FC<IndihoodProjectDetailProps> = ({ project, 
          <img
             src="https://github.com/cmehul96/Portfolio/blob/main/indi13.jpg?raw=true"
             alt="Visual of Platform Transformation or Agent Satisfaction Metrics"
-            className="w-full h-auto object-cover rounded-lg shadow-md mt-6"
+            className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-6"
             style={{ border: `1px solid ${theme.imageBorderColor}` }}
             loading="lazy"
         />

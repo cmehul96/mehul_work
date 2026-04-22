@@ -79,6 +79,12 @@ export interface ProjectThemeColors {
   quoteTextColor: string; // Text color for quotes on glass
 
   shadows: ProjectThemeShadows;
+  // Pixel Specific
+  pixelShadowSm: string;
+  pixelShadowMd: string;
+  pixelShadowLg: string;
+  pixelShadowXl: string;
+  pixelBorderWidth: string;
 }
 
 const defaultShadows: ProjectThemeShadows = {
@@ -88,6 +94,13 @@ const defaultShadows: ProjectThemeShadows = {
   lg: 'shadow-[0_10px_15px_-3px_rgba(0,0,0,0.06),_0_4px_6px_-4px_rgba(0,0,0,0.05)]',
   xl: 'shadow-[0_20px_25px_-5px_rgba(0,0,0,0.07),_0_8px_10px_-6px_rgba(0,0,0,0.06)]',
   '2xl': 'shadow-[0_25px_50px_-12px_rgba(0,0,0,0.1)]',
+};
+
+const pixelShadows = {
+  sm: '4px 4px 0px 0px rgba(0,0,0,1)',
+  md: '8px 8px 0px 0px rgba(0,0,0,1)',
+  lg: '12px 12px 0px 0px rgba(0,0,0,1)',
+  xl: '16px 16px 0px 0px rgba(0,0,0,1)',
 };
 
 // --- LIGHT THEME DEFINITIONS ---
@@ -109,15 +122,15 @@ const headingOnLightGlass = '#374151'; // Tailwind gray-700
 
 export const defaultLightTheme: ProjectThemeColors = {
   name: 'Default Light Theme',
-  primary: '#4A5568', // Dark Slate Gray (Tailwind gray-700)
+  primary: '#4285F4', // Google Blue
   onPrimary: '#FFFFFF',
-  primaryContainer: '#E2E8F0', // Tailwind slate-200
-  onPrimaryContainer: '#2D3748', // Tailwind slate-800
+  primaryContainer: '#D2E3FC',
+  onPrimaryContainer: '#174EA6',
 
-  secondary: '#718096', // Slate Gray (Tailwind gray-500)
+  secondary: '#FF4081', // Pink accent
   onSecondary: '#FFFFFF',
-  secondaryContainer: '#CBD5E0', // Tailwind slate-300
-  onSecondaryContainer: '#2D3748',
+  secondaryContainer: '#FCE4EC',
+  onSecondaryContainer: '#C2185B',
 
   tertiary: '#A0AEC0', // Light Slate Gray (Tailwind gray-400)
   onTertiary: '#2D3748',
@@ -172,6 +185,11 @@ export const defaultLightTheme: ProjectThemeColors = {
   quoteTextColor: textOnLightGlassSecondary,
 
   shadows: defaultShadows,
+  pixelShadowSm: pixelShadows.sm,
+  pixelShadowMd: pixelShadows.md,
+  pixelShadowLg: pixelShadows.lg,
+  pixelShadowXl: pixelShadows.xl,
+  pixelBorderWidth: '4px',
 };
 
 // --- DARK THEME DEFINITIONS ---
@@ -241,6 +259,11 @@ export const defaultDarkTheme: ProjectThemeColors = {
   quoteTextColor: '#cbd5e1', // slate-300
 
   shadows: defaultShadows,
+  pixelShadowSm: pixelShadows.sm,
+  pixelShadowMd: pixelShadows.md,
+  pixelShadowLg: pixelShadows.lg,
+  pixelShadowXl: pixelShadows.xl,
+  pixelBorderWidth: '4px',
 };
 
 

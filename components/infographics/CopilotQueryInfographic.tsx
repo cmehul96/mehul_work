@@ -23,7 +23,7 @@ export const CopilotQueryInfographic: React.FC<CopilotQueryInfographicProps> = (
       
       {/* The Phone */}
       <motion.div 
-        className="relative z-10 w-[280px] md:w-[320px] h-[550px] md:h-[600px] rounded-[3rem] bg-slate-200 dark:bg-slate-800 overflow-hidden"
+        className="relative z-10 w-[280px] md:w-[320px] h-[550px] md:h-[600px]  bg-slate-200 dark:bg-slate-800 overflow-hidden"
         style={{ borderColor: theme.outlineVariant }}
         initial={{ y: 20, opacity: 0 }}
         whileInView={{ y: 0, opacity: 1 }}
@@ -32,11 +32,11 @@ export const CopilotQueryInfographic: React.FC<CopilotQueryInfographicProps> = (
       >
         {/* Notch */}
         <div className="absolute top-0 inset-x-0 h-7 flex justify-center z-50 pointer-events-none">
-            <div className="w-[120px] h-full bg-slate-200 dark:bg-slate-800 rounded-b-3xl"></div>
+            <div className="w-[120px] h-full bg-slate-200 dark:bg-slate-800 "></div>
         </div>
 
         {/* Screen */}
-        <div className="w-full h-full relative flex flex-col bg-slate-50 dark:bg-slate-900 border-[8px] border-slate-200 dark:border-slate-800 rounded-[3rem] overflow-hidden">
+        <div className="w-full h-full relative flex flex-col bg-slate-50 dark:bg-slate-900 border-[8px] border-slate-200 dark:border-slate-800  overflow-hidden">
             {/* Header */}
             <div className="pt-12 pb-4 px-6 flex items-center justify-between bg-white dark:bg-slate-950 relative z-20 shrink-0">
                 <div className="flex items-center gap-2">
@@ -55,7 +55,7 @@ export const CopilotQueryInfographic: React.FC<CopilotQueryInfographicProps> = (
                     viewport={{ once: true }}
                     transition={{ duration: 0.4, delay: 0.2 }}
                 >
-                    <div className="p-4 rounded-2xl rounded-tr-sm text-[13px] leading-relaxed max-w-[85%] text-white font-medium" style={{ backgroundColor: theme.primary }}>
+                    <div className="p-4   text-[13px] leading-relaxed max-w-[85%] text-white font-medium" style={{ backgroundColor: theme.primary }}>
                         Hey, I'm looking at tech stocks. What exactly is a P/E ratio and why do investors use it?
                     </div>
                 </motion.div>
@@ -69,13 +69,13 @@ export const CopilotQueryInfographic: React.FC<CopilotQueryInfographicProps> = (
                     transition={{ duration: 0.4, delay: 1 }}
                 >
                     <div className="flex gap-2.5 w-full">
-                        <div className="w-7 h-7 rounded-full flex items-center justify-center shrink-0 mt-1 bg-white dark:bg-slate-950" style={{ color: theme.primary }}>
+                        <div className="w-7 h-7  flex items-center justify-center shrink-0 mt-1 bg-white dark:bg-slate-950" style={{ color: theme.primary }}>
                             <Sparkles className="w-3.5 h-3.5" />
                         </div>
-                        <div className="p-4 rounded-2xl rounded-tl-sm text-[13px] leading-relaxed max-w-[85%] bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                        <div className="p-4   text-[13px] leading-relaxed max-w-[85%] bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                             <p className="mb-3">The <strong>P/E (Price-to-Earnings) ratio</strong> is a metric used to value a company.</p>
                             
-                            <div className="flex flex-col gap-2 p-3 rounded-xl mb-3 bg-slate-50 dark:bg-slate-900">
+                            <div className="flex flex-col gap-2 p-3  mb-3 bg-slate-50 dark:bg-slate-900">
                                 <div className="flex items-center justify-between text-[11px] font-bold font-mono tracking-widest text-slate-500 dark:text-slate-400">
                                     <span style={{ color: theme.primary }}>PRICE</span>
                                     <span className="opacity-50">÷</span>
@@ -98,17 +98,17 @@ export const CopilotQueryInfographic: React.FC<CopilotQueryInfographicProps> = (
                     viewport={{ once: true }}
                     transition={{ duration: 0.2, delay: 1.8 }}
                 >
-                    <div className="px-4 py-3 rounded-2xl rounded-tr-sm bg-white dark:bg-slate-800 flex gap-1.5 items-center">
-                        <motion.div className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600" animate={{ y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0 }} />
-                        <motion.div className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600" animate={{ y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.2 }} />
-                        <motion.div className="w-1.5 h-1.5 rounded-full bg-slate-300 dark:bg-slate-600" animate={{ y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.4 }} />
+                    <div className="px-4 py-3   bg-white dark:bg-slate-800 flex gap-1.5 items-center">
+                        <motion.div className="w-1.5 h-1.5  bg-slate-300 dark:bg-slate-600" animate={{ y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0 }} />
+                        <motion.div className="w-1.5 h-1.5  bg-slate-300 dark:bg-slate-600" animate={{ y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.2 }} />
+                        <motion.div className="w-1.5 h-1.5  bg-slate-300 dark:bg-slate-600" animate={{ y: [0, -3, 0] }} transition={{ repeat: Infinity, duration: 0.6, delay: 0.4 }} />
                     </div>
                 </motion.div>
             </div>
             
             {/* Input Bar Placeholder */}
             <div className="h-20 bg-white dark:bg-slate-950 z-20 flex items-center px-4 shrink-0">
-                <div className="w-full h-10 rounded-full bg-slate-50 dark:bg-slate-900 flex items-center px-4 gap-3 text-xs" style={{ color: theme.textColorMuted }}>
+                <div className="w-full h-10  bg-slate-50 dark:bg-slate-900 flex items-center px-4 gap-3 text-xs" style={{ color: theme.textColorMuted }}>
                     <MessageSquare className="w-4 h-4 opacity-50" />
                     <span className="opacity-70 font-medium">Message Assistant...</span>
                 </div>

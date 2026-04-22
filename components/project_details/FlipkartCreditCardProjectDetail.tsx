@@ -1,25 +1,20 @@
-import React, { useState, ChangeEvent, MouseEvent, FormEvent } from 'react';
+import React from 'react';
 import { PortfolioProject } from '../../types';
 import { ProjectThemeColors } from '../../theme';
 
 // Import shared UI elements
 import SectionHeading from '../ui_elements/SectionHeading';
 import Paragraph from '../ui_elements/Paragraph';
-import StyledList from '../ui_elements/StyledList';
 import InsightCard from '../ui_elements/InsightCard';
 import DetailItemCard from '../ui_elements/DetailItemCard';
-import RedactedText from '../ui_elements/RedactedText';
 import {
     InfoIcon,
     SparklesIcon,
     DiscussionIcon,
     CheckBadgeIcon,
     UsersGroupIcon,
-    LightBulbIcon,
     StrategyIcon,
     AcademicCapIcon,
-    LockClosedIcon,
-    LockOpenIcon
 } from '../../constants';
 
 
@@ -35,40 +30,6 @@ const insightCardTitle3 = "The concept of a \"Co-Branded Card\" is poorly unders
 
 
 const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailProps> = ({ project, themeColors: theme }) => {
-  const [isRedacted, setIsRedacted] = useState(true);
-  const [showPasswordPrompt, setShowPasswordPrompt] = useState(false);
-  const [passwordInput, setPasswordInput] = useState('');
-  const [passwordError, setPasswordError] = useState('');
-  const CONFIDENTIAL_PASSWORD = "Foresight2025";
-
-  const handleUnlockToggle = () => {
-    if (isRedacted) {
-      setShowPasswordPrompt(true);
-    } else {
-      setIsRedacted(true);
-      setPasswordError('');
-    }
-  };
-
-  const handlePasswordSubmit = (e: FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    if (passwordInput === CONFIDENTIAL_PASSWORD) {
-      setIsRedacted(false);
-      setShowPasswordPrompt(false);
-      setPasswordInput('');
-      setPasswordError('');
-    } else {
-      setPasswordError('Incorrect password. Please try again.');
-      setPasswordInput('');
-    }
-  };
-
-  const handlePasswordCancel = () => {
-    setShowPasswordPrompt(false);
-    setPasswordInput('');
-    setPasswordError('');
-  };
-
   const hrClass = "my-8 md:my-10";
 
   // Theme for elements directly on page background
@@ -133,91 +94,6 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
     <article
         className="mx-auto p-6 md:p-8 lg:p-10"
     >
-      <div className="flex justify-end items-center mb-6 md:mb-8">
-        <button
-          onClick={handleUnlockToggle}
-          className="flex items-center px-4 py-2.5 rounded-lg text-sm font-medium transition-all duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-offset-2"
-          style={{
-              backgroundColor: theme.primaryContainer,
-              color: theme.onPrimaryContainer,
-              '--tw-ring-color': theme.primary,
-              '--tw-ring-offset-color': theme.background,
-              boxShadow: theme.shadows.md,
-          } as React.CSSProperties & { '--tw-ring-color': string; '--tw-ring-offset-color': string; }}
-          onMouseEnter={(e: MouseEvent<HTMLButtonElement>) => {
-              e.currentTarget.style.backgroundColor = theme.primary;
-              e.currentTarget.style.color = theme.onPrimary;
-          }}
-          onMouseLeave={(e: MouseEvent<HTMLButtonElement>) => {
-              e.currentTarget.style.backgroundColor = theme.primaryContainer;
-              e.currentTarget.style.color = theme.onPrimaryContainer;
-          }}
-          aria-label={isRedacted ? "Reveal confidential content" : "Hide confidential content"}
-          aria-pressed={!isRedacted}
-        >
-          {isRedacted ? (
-            <>
-              <LockClosedIcon className="w-4 h-4 mr-2" />
-              Unlock Project
-            </>
-          ) : (
-            <>
-              <LockOpenIcon className="w-4 h-4 mr-2" />
-              Lock Project
-            </>
-          )}
-        </button>
-      </div>
-      {showPasswordPrompt && (
-        <div className="fixed inset-0 bg-black/50 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-          <div
-            className="w-full max-w-md bg-white dark:bg-neutral-900 rounded-xl shadow-2xl p-8"
-            style={{ backgroundColor: theme.surfaceContainerLowest }}
-          >
-            <form onSubmit={handlePasswordSubmit}>
-              <h3 className="text-xl font-semibold mb-4" style={{color: theme.glassHeadingColor}}>Enter Password</h3>
-              <p className="text-sm mb-4" style={{color: theme.glassTextSecondary}}>To view confidential details, please enter the password.</p>
-              <input
-                type="password"
-                value={passwordInput}
-                onChange={(e: ChangeEvent<HTMLInputElement>) => setPasswordInput(e.target.value)}
-                placeholder="Password"
-                className="w-full px-4 py-2.5 border rounded-lg mb-4 focus:ring-2 focus:outline-none text-base"
-                style={{
-                    borderColor: passwordError ? theme.secondary : theme.outline, 
-                    color: theme.onSurface,
-                    backgroundColor: theme.surfaceBright,
-                    '--tw-ring-color': theme.primary,
-                } as React.CSSProperties & { '--tw-ring-color': string}}
-                aria-label="Password input"
-                autoFocus
-              />
-              {passwordError && <p className="text-sm mb-4" style={{ color: theme.secondary }}>{passwordError}</p>}
-              <div className="flex justify-end space-x-3">
-                <button
-                  type="button"
-                  onClick={handlePasswordCancel}
-                  className="px-5 py-2.5 text-sm font-medium rounded-lg transition-colors"
-                  style={{ backgroundColor: theme.surfaceContainerHigh, color: theme.onSurfaceVariant }}
-                  onMouseEnter={(e: MouseEvent<HTMLButtonElement>) => e.currentTarget.style.opacity = '0.8'}
-                  onMouseLeave={(e: MouseEvent<HTMLButtonElement>) => e.currentTarget.style.opacity = '1'}
-                >
-                  Cancel
-                </button>
-                <button
-                  type="submit"
-                  className="px-5 py-2.5 text-sm font-medium rounded-lg transition-colors"
-                  style={{ backgroundColor: theme.primary, color: theme.onPrimary }}
-                  onMouseEnter={(e: MouseEvent<HTMLButtonElement>) => e.currentTarget.style.backgroundColor = theme.secondary }
-                  onMouseLeave={(e: MouseEvent<HTMLButtonElement>) => e.currentTarget.style.backgroundColor = theme.primary }
-                >
-                  Unlock
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
       <header className="text-center mb-10 md:mb-14 pt-2">
         <h1 className="text-4xl sm:text-5xl md:text-5xl lg:text-6xl font-extrabold mb-3 tracking-tighter" style={{color: theme.headingColor}}>
           {project.title}
@@ -231,14 +107,14 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
         <img
           src={project.imageUrl}
           alt={`Showcase image for ${project.title}`}
-          className="w-full h-auto object-cover rounded-xl shadow-lg"
+          className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
           style={{ maxHeight: '480px', border: `1px solid ${theme.outlineVariant}` }}
           loading="lazy"
         />
         {project.tags && project.tags.length > 0 && (
-          <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4 flex flex-wrap gap-2 bg-black/30 backdrop-blur-sm p-2 md:p-3 rounded-lg">
+          <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4 flex flex-wrap gap-2 bg-black/30  p-2 md:p-3 ">
             {project.tags.slice(0, 3).map((tag, index) => (
-              <span key={index} className="px-3 py-1.5 text-xs rounded-full font-medium" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
+              <span key={index} className="px-3 py-1.5 text-xs  font-medium" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
                 {tag}
               </span>
             ))}
@@ -271,7 +147,7 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                 <img
                     src="https://github.com/cmehul96/Portfolio/blob/main/f16.jpg?raw=true"
                     alt="Visualizing NTC User Apprehensions"
-                    className="w-full h-full object-cover rounded-md shadow-sm"
+                    className="w-full h-full object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                     style={{ border: `1px solid ${theme.imageBorderColor}` }}
                     loading="lazy"
                 />
@@ -286,7 +162,7 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                 <img
                     src="https://github.com/cmehul96/Portfolio/blob/main/f13.jpg?raw=true"
                     alt="Visualizing ETC User Value Proposition Needs"
-                    className="w-full h-full object-cover rounded-md shadow-sm"
+                    className="w-full h-full object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                     style={{ border: `1px solid ${theme.imageBorderColor}` }}
                     loading="lazy"
                 />
@@ -312,7 +188,7 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                 <img
                     src="https://github.com/cmehul96/Portfolio/blob/main/f10.jpeg?raw=true"
                     alt="Image of Focus Group Session"
-                    className="w-full h-full object-cover rounded-md shadow-sm"
+                    className="w-full h-full object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                     style={{ border: `1px solid ${theme.imageBorderColor}` }}
                     loading="lazy"
                 />
@@ -327,7 +203,7 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                 <img
                     src="https://github.com/cmehul96/Portfolio/blob/main/f4.jpeg?raw=true"
                     alt="Image of Usability Testing on Store Page"
-                    className="w-full aspect-square object-cover rounded-md shadow-sm"
+                    className="w-full aspect-square object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                     style={{ border: `1px solid ${theme.imageBorderColor}` }}
                     loading="lazy"
                 />
@@ -346,15 +222,12 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
             {[insightCardTitle1, insightCardTitle2, insightCardTitle3].map((title, idx) => {
               const descs = [insight1Desc, insight2Desc, insight3Desc];
               const quotes = [insight1Quote, undefined, insight3Quote];
-              const redactIndex = Math.floor(title.length / 2);
-              const visibleTitle = title.slice(0, redactIndex);
-              const redactedTitle = title.slice(redactIndex);
               return (
                 <InsightCard
                   key={idx}
                   index={idx}
-                  title={<>{visibleTitle}<RedactedText text={redactedTitle} isRedacted={isRedacted} /></>}
-                  description={<RedactedText text={descs[idx]} isRedacted={isRedacted} />}
+                  title={title}
+                  description={descs[idx]}
                   quote={quotes[idx]}
                   theme={theme}
                 >
@@ -367,7 +240,7 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                         : "https://github.com/cmehul96/Portfolio/blob/main/f21.jpeg?raw=true"
                     }
                     alt={`Visual for Insight ${idx + 1}`}
-                    className="w-full aspect-video object-cover rounded-md shadow-sm mt-3"
+                    className="w-full aspect-video object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-3"
                     style={{ border: `1px solid ${theme.imageBorderColor}` }}
                     loading="lazy"
                   />
@@ -382,25 +255,25 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
       <section id="impact" className="mb-8 md:mb-10">
         <SectionHeading theme={pageContextTheme}>Impact: Driving a User-Centered Strategy</SectionHeading>
         <Paragraph theme={pageContextTheme} variant="primary" className="mb-4">
-          <RedactedText text="My research findings and strategic recommendations were instrumental in shaping the product's direction. I developed a strategic framework based on key pillars to guide the team's efforts, ensuring our work was directly tied to the needs I had uncovered." isRedacted={isRedacted} />
+          My research findings and strategic recommendations were instrumental in shaping the product's direction. I developed a strategic framework based on key pillars to guide the team's efforts, ensuring our work was directly tied to the needs I had uncovered.
         </Paragraph>
         <Paragraph theme={pageContextTheme} variant="primary" className="mt-5 mb-6">
-          <RedactedText text="My research directly led to the following strategic initiatives, visualized as distinct pillars:" isRedacted={isRedacted} />
+          My research directly led to the following strategic initiatives, visualized as distinct pillars:
         </Paragraph>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-6">
             {impactPillarsData.map((pillar, index) => (
                 <DetailItemCard
                     key={`pillar-${index}`}
                     icon={pillar.icon}
-                    title={<RedactedText text={pillar.title} isRedacted={isRedacted} />}
-                    description={<RedactedText text={pillar.description} isRedacted={isRedacted} />}
+                    title={pillar.title}
+                    description={pillar.description}
                     theme={theme}
                     className="h-full"
                 >
                     <img
                         src={pillar.imageUrl}
                         alt={pillar.imageLabel}
-                        className="w-full h-full object-cover rounded-md shadow-sm"
+                        className="w-full h-full object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
                         style={{ border: `1px solid ${theme.imageBorderColor}` }}
                         loading="lazy"
                     />

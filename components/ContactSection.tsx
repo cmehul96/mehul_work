@@ -3,7 +3,7 @@
 import React from 'react';
 import { ContactInfo } from '../types';
 import Section from './Section';
-import StyledCard from './GlassCard';
+import StyledCard from './PixelCard';
 import { MailIcon, PhoneIcon, LinkedInIcon } from '../constants';
 import { ProjectThemeColors } from '../theme';
 
@@ -16,59 +16,42 @@ const ContactSection: React.FC<ContactSectionProps> = ({ contactInfo, theme }) =
   return (
     <Section
       id="contact"
-      title="Get In Touch"
-      style={{ backgroundColor: 'transparent', color: theme.onSurfaceVariant }} // Section background transparent
-      titleClassName={`!text-4xl md:!text-5xl !font-extrabold !tracking-tighter !mb-16 md:!mb-20`}
-      className="!py-20 md:!py-32"
+      title="Connect"
+      style={{ backgroundColor: 'transparent' }}
+      titleClassName="!text-5xl md:!text-7xl !font-black !tracking-tighter !mb-20 !text-center uppercase"
+      className="!py-24 md:!py-40"
       theme={theme} 
     >
       <StyledCard
         theme={theme}
-        className="max-w-2xl mx-auto text-center p-6 md:p-8 lg:p-10"
-        elevation="lg"
-        // StyledCard handles its own glass background and shadow
+        className="max-w-2xl mx-auto text-center p-8 md:p-12"
+        elevation="xl"
       >
-        {/* Removed paragraph: "I'm always open to discussing new projects, creative ideas, or opportunities to be part of your vision. Feel free to reach out!" */}
-        <div className="space-y-5">
+        <div className="space-y-6">
           {[
-            { href: `mailto:${contactInfo.email}`, icon: MailIcon, text: contactInfo.email, label: "Email me" },
-            { href: `tel:${contactInfo.phone}`, icon: PhoneIcon, text: contactInfo.phone, label: "Call me" },
-            { href: contactInfo.linkedin, icon: LinkedInIcon, text: contactInfo.linkedinDisplay, label: "Connect on LinkedIn", target: "_blank" }
+            { href: `mailto:${contactInfo.email}`, icon: MailIcon, text: contactInfo.email, label: "Email me", color: '#4285F4' },
+            { href: `tel:${contactInfo.phone}`, icon: PhoneIcon, text: contactInfo.phone, label: "Call me", color: '#FF4081' },
+            { href: contactInfo.linkedin, icon: LinkedInIcon, text: contactInfo.linkedinDisplay, label: "Connect on LinkedIn", target: "_blank", color: '#000000' }
           ].map(item => (
             <a
               key={item.text}
               href={item.href}
               target={item.target || undefined}
               rel={item.target ? "noopener noreferrer" : undefined}
-              className="flex items-center justify-center text-base md:text-lg px-6 py-3.5 rounded-xl transition-all duration-200 ease-in-out group focus:outline-none focus:ring-2"
+              className="flex items-center justify-center text-sm md:text-base px-6 py-4 border-4 border-black transition-all hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0 font-black uppercase tracking-widest"
               aria-label={item.label}
               style={{
-                // Buttons on glass should use more opaque/solid background for better tap targets and readability
-                backgroundColor: theme.primaryContainer, 
-                color: theme.onPrimaryContainer, 
-                '--tw-ring-color': theme.primary,
-                '--tw-ring-offset-color': theme.glassBg, // Added offset color for focus ring
-                boxShadow: theme.shadows.sm, // Add subtle shadow to buttons themselves
-              } as React.CSSProperties & { '--tw-ring-color': string, '--tw-ring-offset-color': string } }
+                backgroundColor: 'white',
+                color: 'black',
+                boxShadow: '4px 4px 0px 0px rgba(0,0,0,1)',
+              }}
               onMouseEnter={(e) => {
-                e.currentTarget.style.backgroundColor = theme.primary; 
-                e.currentTarget.style.color = theme.onPrimary; 
-                e.currentTarget.style.boxShadow = theme.shadows.md;
+                e.currentTarget.style.backgroundColor = item.color;
+                e.currentTarget.style.color = 'white';
               }}
               onMouseLeave={(e) => {
-                e.currentTarget.style.backgroundColor = theme.primaryContainer;
-                e.currentTarget.style.color = theme.onPrimaryContainer;
-                e.currentTarget.style.boxShadow = theme.shadows.sm;
-              }}
-              onFocus={(e) => {
-                e.currentTarget.style.backgroundColor = theme.primary; 
-                e.currentTarget.style.color = theme.onPrimary; 
-                e.currentTarget.style.boxShadow = theme.shadows.md;
-              }}
-              onBlur={(e) => {
-                e.currentTarget.style.backgroundColor = theme.primaryContainer;
-                e.currentTarget.style.color = theme.onPrimaryContainer;
-                e.currentTarget.style.boxShadow = theme.shadows.sm;
+                e.currentTarget.style.backgroundColor = 'white';
+                e.currentTarget.style.color = 'black';
               }}
             >
               <item.icon className="mr-3 h-5 w-5" />

@@ -5,9 +5,9 @@ import { ForesightMascot } from "@/components/ui/foresight-mascot";
 
 export default function RichFooter() {
     return (
-        <footer className="relative border-t border-border/40 bg-background/95 backdrop-blur-sm overflow-hidden">
+        <footer className="relative border-t border-black bg-background/95  overflow-hidden">
             {/* Subtle purple glow effect */}
-            <div className="absolute -top-1/4 lg:-top-1/2 inset-x-0 mx-auto bg-primary/20 lg:bg-primary/30 rounded-full w-1/2 h-1/4 blur-[6rem] lg:blur-[10rem]" />
+            <div className="absolute -top-1/4 lg:-top-1/2 inset-x-0 mx-auto bg-primary/20 lg:bg-primary/30  w-1/2 h-1/4  lg:" />
 
             {/* Top gradient line */}
             <div className="absolute top-0 w-4/5 mx-auto inset-x-0 h-px bg-gradient-to-r from-primary/0 via-primary/30 to-primary/0" />
@@ -84,7 +84,7 @@ export default function RichFooter() {
                                             href="https://www.linkedin.com/company/theforesite/"
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/50 text-muted-foreground hover:bg-primary/10 hover:text-primary transition-all duration-200"
+                                            className="inline-flex items-center justify-center w-9 h-9  bg-muted/50 text-muted-foreground hover:bg-primary/10 hover:text-primary transition-all duration-200"
                                             aria-label="LinkedIn"
                                             whileHover={{ scale: 1.1 }}
                                             whileTap={{ scale: 0.95 }}
@@ -101,7 +101,7 @@ export default function RichFooter() {
                                     <li>
                                         <motion.a
                                             href="mailto:mehul@theforesite.com"
-                                            className="inline-flex items-center justify-center w-9 h-9 rounded-lg bg-muted/50 text-muted-foreground hover:bg-primary/10 hover:text-primary transition-all duration-200"
+                                            className="inline-flex items-center justify-center w-9 h-9  bg-muted/50 text-muted-foreground hover:bg-primary/10 hover:text-primary transition-all duration-200"
                                             aria-label="Email"
                                             whileHover={{ scale: 1.1 }}
                                             whileTap={{ scale: 0.95 }}
@@ -127,7 +127,7 @@ export default function RichFooter() {
                     </div>
 
                     {/* Bottom Section */}
-                    <div className="pt-6 md:pt-8 border-t border-border/40">
+                    <div className="pt-6 md:pt-8 border-t border-black">
                         <div className="flex flex-col sm:flex-row justify-between items-center gap-3 md:gap-4">
                             <p className="text-xs text-muted-foreground text-center sm:text-left">
                                 © {new Date().getFullYear()} Foresite. All rights reserved.

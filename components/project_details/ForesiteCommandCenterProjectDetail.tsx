@@ -45,7 +45,7 @@ const ForesiteCommandCenterProjectDetail: React.FC<ForesiteCommandCenterProjectD
       
       {/* 1. Header & Setup Context */}
       <header className="text-center mb-12 md:mb-16 pt-2">
-        <div className="inline-flex items-center gap-2 px-6 py-2 rounded-full text-xs font-bold uppercase tracking-widest mb-10" style={{ backgroundColor: `${theme.primary}15`, color: theme.primary }}>
+        <div className="inline-flex items-center gap-2 px-6 py-2  text-xs font-bold uppercase tracking-widest mb-10" style={{ backgroundColor: `${theme.primary}15`, color: theme.primary }}>
              <Sparkles className="h-4 w-4" />
              Strategic Case Study
         </div>
@@ -67,7 +67,7 @@ const ForesiteCommandCenterProjectDetail: React.FC<ForesiteCommandCenterProjectD
         {project.tags && project.tags.length > 0 && (
           <div className="flex flex-wrap justify-center gap-2 mt-8">
             {project.tags.map((tag, index) => (
-              <span key={index} className="px-4 py-2 text-xs rounded-full font-bold uppercase tracking-wider" style={{backgroundColor: `${theme.primary}10`, color: theme.primary, border: `1px solid ${theme.primary}30`}}>
+              <span key={index} className="px-4 py-2 text-xs  font-bold uppercase tracking-wider" style={{backgroundColor: `${theme.primary}10`, color: theme.primary, border: `1px solid ${theme.primary}30`}}>
                 {tag}
               </span>
             ))}
@@ -79,7 +79,7 @@ const ForesiteCommandCenterProjectDetail: React.FC<ForesiteCommandCenterProjectD
       <section id="problem" className="mb-12 md:mb-16 max-w-5xl mx-auto">
         <SectionHeading theme={pageContextTheme}>The Problem: Buying Time, Not Answers</SectionHeading>
         <div className="grid lg:grid-cols-2 gap-10 lg:gap-16 items-center mt-8">
-            <div className="p-8 md:p-10 rounded-[2.5rem] relative" style={{ backgroundColor: theme.surfaceDim, border: `1px solid ${theme.outlineVariant}`}}>
+            <div className="p-8 md:p-10  relative" style={{ backgroundColor: theme.surfaceDim, border: `1px solid ${theme.outlineVariant}`}}>
                 <ForesightMascot 
                     isVisible={true} 
                     isThinking={true}
@@ -103,8 +103,8 @@ const ForesiteCommandCenterProjectDetail: React.FC<ForesiteCommandCenterProjectD
                     { label: "Logistical Overhead", value: "80% Time", icon: TrendingUp },
                     { label: "Insights Latency", value: "8-12 Weeks", icon: Target },
                 ].map((item, i) => (
-                    <div key={i} className="flex items-center gap-6 p-6 rounded-[1.5rem] transition-colors" style={{ backgroundColor: theme.surfaceContainer, border: `1px solid ${theme.outlineVariant}` }}>
-                        <div className="w-14 h-14 rounded-2xl flex items-center justify-center" style={{ backgroundColor: `${theme.primary}15`, color: theme.primary }}>
+                    <div key={i} className="flex items-center gap-6 p-6  transition-colors" style={{ backgroundColor: theme.surfaceContainer, border: `1px solid ${theme.outlineVariant}` }}>
+                        <div className="w-14 h-14  flex items-center justify-center" style={{ backgroundColor: `${theme.primary}15`, color: theme.primary }}>
                             <item.icon className="h-6 w-6" />
                         </div>
                         <div>
@@ -135,7 +135,7 @@ const ForesiteCommandCenterProjectDetail: React.FC<ForesiteCommandCenterProjectD
                 { gen: "Gen 2", title: "AI Moderators", desc: "Scaled Moderation. Single-session generative conversational wrappers lacking context.", active: false },
                 { gen: "Gen 3", title: "Agentic Systems", desc: "Autonomous execution mapping deep organizational context to scalable testing loops (Foresite).", active: true },
             ].map((item, i) => (
-                <div key={i} className={`p-8 rounded-[2rem] flex flex-col relative overflow-hidden`} style={{ 
+                <div key={i} className={`p-8  flex flex-col relative overflow-hidden`} style={{
                     backgroundColor: item.active ? `${theme.primary}08` : theme.surfaceContainer,
                     border: item.active ? `1px solid ${theme.primary}40` : `1px solid ${theme.outlineVariant}`,
                     transform: item.active ? 'scale(1.02)' : 'scale(1)'
@@ -160,12 +160,12 @@ const ForesiteCommandCenterProjectDetail: React.FC<ForesiteCommandCenterProjectD
         </div>
 
         {/* Foundational */}
-        <div className="mb-12 overflow-hidden rounded-[2.5rem] relative" style={{ border: `1px solid ${theme.outlineVariant}`, backgroundColor: theme.surfaceDim }}>
+        <div className="mb-12 overflow-hidden  relative" style={{ border: `1px solid ${theme.outlineVariant}`, backgroundColor: theme.surfaceDim }}>
             <div className="p-8 md:p-12 pb-2">
                 <SectionHeading theme={pageContextTheme} className="!mb-4">1. Foundational Context Engine</SectionHeading>
                 <div className="flex flex-wrap gap-2 mb-6 relative z-10 w-full">
                     {["Plan Synthesis", "Parallel Discovery", "Strategic Reports"].map((tag, i) => (
-                        <div key={i} className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide" style={{ backgroundColor: `${theme.primary}10`, color: theme.primary, border: `1px solid ${theme.primary}20` }}>
+                        <div key={i} className="px-3 py-1  text-[10px] font-bold uppercase tracking-wide" style={{ backgroundColor: `${theme.primary}10`, color: theme.primary, border: `1px solid ${theme.primary}20` }}>
                             {tag}
                         </div>
                     ))}
@@ -180,12 +180,12 @@ const ForesiteCommandCenterProjectDetail: React.FC<ForesiteCommandCenterProjectD
         </div>
 
         {/* Usability */}
-        <div className="mb-8 overflow-hidden rounded-[2.5rem] relative" style={{ border: `1px solid ${theme.outlineVariant}`, backgroundColor: theme.surfaceDim }}>
+        <div className="mb-8 overflow-hidden  relative" style={{ border: `1px solid ${theme.outlineVariant}`, backgroundColor: theme.surfaceDim }}>
             <div className="p-8 md:p-12 pb-2">
                 <SectionHeading theme={pageContextTheme} className="!mb-4">2. Agentic Usability Evaluator</SectionHeading>
                 <div className="flex flex-wrap gap-2 mb-6 relative z-10 w-full">
                     {["Agentic Setup", "Adaptive Probing", "Cognitive Analysis"].map((tag, i) => (
-                        <div key={i} className="px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wide" style={{ backgroundColor: `${theme.secondary}15`, color: theme.secondary || theme.primary, border: `1px solid ${theme.secondary}30` }}>
+                        <div key={i} className="px-3 py-1  text-[10px] font-bold uppercase tracking-wide" style={{ backgroundColor: `${theme.secondary}15`, color: theme.secondary || theme.primary, border: `1px solid ${theme.secondary}30` }}>
                             {tag}
                         </div>
                     ))}
@@ -269,7 +269,7 @@ const ForesiteCommandCenterProjectDetail: React.FC<ForesiteCommandCenterProjectD
              />
         </div>
         
-        <div className="mt-16 p-8 rounded-[2rem] flex flex-col sm:flex-row items-center justify-between gap-8" style={{backgroundColor: `${theme.primary}05`, border: `1px solid ${theme.primary}20`}}>
+        <div className="mt-16 p-8  flex flex-col sm:flex-row items-center justify-between gap-8" style={{backgroundColor: `${theme.primary}05`, border: `1px solid ${theme.primary}20`}}>
              <div className="flex-1 text-left">
                <h3 className="text-2xl font-bold mb-2 flex items-center gap-3" style={{color: theme.headingColor}}>
                  The Operating System for Institutional Context

@@ -297,7 +297,7 @@ export function ContextAgentCard() {
       className="relative w-full aspect-[4/3] sm:aspect-[4/3] max-w-4xl mx-auto flex items-center justify-center"
     >
       {/* Background grid to match other landing cards */}
-      <div className="absolute inset-0 overflow-hidden rounded-3xl">
+      <div className="absolute inset-0 overflow-hidden ">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_110%)] opacity-20" />
       </div>
       {/* Data source chips */}
@@ -347,16 +347,16 @@ export function ContextAgentCard() {
         >
           <div className="relative group">
             {/* Circular chip - clean design without border */}
-            <div className="chip-circle relative w-12 h-12 sm:w-14 sm:h-14 rounded-full bg-muted/80 backdrop-blur-md flex items-center justify-center transition-all duration-300 group-hover:scale-105">
+            <div className="chip-circle relative w-12 h-12 sm:w-14 sm:h-14  bg-muted/80  flex items-center justify-center transition-all duration-300 group-hover:scale-105">
               {/* Icon */}
-              <div className="relative z-10 w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-primary/15 flex items-center justify-center">
+              <div className="relative z-10 w-6 h-6 sm:w-7 sm:h-7  bg-primary/15 flex items-center justify-center">
                 <chip.icon className="w-3 h-3 sm:w-4 sm:h-4 text-primary" />
               </div>
             </div>
 
             {/* Label below chip */}
             <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 whitespace-nowrap">
-              <span className="text-[9px] sm:text-[10px] font-semibold text-foreground/80 bg-background/80 backdrop-blur-sm px-2 py-0.5 rounded-full">
+              <span className="text-[9px] sm:text-[10px] font-semibold text-foreground/80 bg-background/80  px-2 py-0.5 ">
                 {chip.label}
               </span>
             </div>

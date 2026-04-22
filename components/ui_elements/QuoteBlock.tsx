@@ -10,7 +10,7 @@ interface QuoteBlockProps {
 
 const QuoteBlock: React.FC<QuoteBlockProps> = ({ children, theme, className }) => (
     <blockquote 
-        className={`my-5 md:my-6 p-4 md:p-5 border-l-4 italic text-sm md:text-base rounded-r-md ${className || ''}`}
+        className={`my-5 md:my-6 p-4 md:p-5 border-l-4 italic text-sm md:text-base  ${className || ''}`}
         style={{
             borderColor: theme.primary, 
             backgroundColor: theme.quoteBackgroundColor, 

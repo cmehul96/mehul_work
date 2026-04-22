@@ -12,21 +12,14 @@ const Footer: React.FC<FooterProps> = ({ name, theme }) => {
 
   return (
     <footer 
-      className="py-10 text-center" 
-      style={{
-        backgroundColor: theme.glassBg, 
-        borderTop: `1px solid ${theme.glassBorder}`, 
-        color: theme.glassTextMuted, 
-        backdropFilter: 'blur(10px) saturate(150%)', 
-        WebkitBackdropFilter: 'blur(10px) saturate(150%)',
-        boxShadow: theme.shadows.md, // Add a subtle shadow to lift the footer
-      }}
+      className="py-16 text-center bg-black border-t-8"
+      style={{ borderTopColor: theme.secondary }}
     >
-      <p className="text-sm">
-        &copy; {currentYear} {name}. All rights reserved.
+      <p className="text-sm font-black uppercase tracking-[0.3em] text-white">
+        &copy; {currentYear} {name}
       </p>
-      <p className="text-xs mt-1.5" style={{ color: theme.glassTextSecondary }}> 
-        Designed & Developed with Passion.
+      <p className="text-[10px] font-black uppercase tracking-widest mt-2 text-white opacity-40">
+        Handcrafted with Pixel Precision
       </p>
     </footer>
   );

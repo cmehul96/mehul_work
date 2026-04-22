@@ -4,6 +4,9 @@ import { PortfolioProject } from '../../types';
 import { ProjectThemeColors } from '../../theme';
 import Paragraph from '../ui_elements/Paragraph';
 import StyledList from '../ui_elements/StyledList';
+import UserInterviewIllustration from '../illustrations/UserInterview';
+import DataAnalysisIllustration from '../illustrations/DataAnalysis';
+import UserJourneyIllustration from '../illustrations/UserJourney';
 
 interface DefaultProjectLayoutProps {
   project: PortfolioProject;
@@ -35,14 +38,14 @@ const DefaultProjectLayout: React.FC<DefaultProjectLayoutProps> = ({ project, th
           </h1>
         </div>
 
-        <div className="relative w-full aspect-[21/9] rounded-[3rem] overflow-hidden shadow-2xl group border border-white/5">
+        <div className="relative w-full aspect-[21/9] border-8 border-black overflow-hidden group" style={{ boxShadow: '16px 16px 0px 0px rgba(0,0,0,1)' }}>
           <img
             src={project.imageUrl}
             alt={project.title}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+            className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
             loading="lazy"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+          <div className="absolute inset-0 bg-black/10" />
         </div>
       </header>
 
@@ -60,7 +63,7 @@ const DefaultProjectLayout: React.FC<DefaultProjectLayoutProps> = ({ project, th
             <h3 className="text-xs font-bold uppercase tracking-widest opacity-40">Methodologies</h3>
             <div className="flex flex-wrap gap-2">
               {project.tags.map((tag, i) => (
-                <span key={i} className="px-4 py-2 rounded-xl text-sm font-semibold border" style={{ borderColor: theme.glassBorder, backgroundColor: `${theme.primary}05` }}>
+                <span key={i} className="px-4 py-2  text-sm font-semibold border" style={{ borderColor: theme.glassBorder, backgroundColor: `${theme.primary}05` }}>
                   {tag}
                 </span>
               ))}
@@ -80,7 +83,7 @@ const DefaultProjectLayout: React.FC<DefaultProjectLayoutProps> = ({ project, th
 
           <section id="challenge" className="space-y-8">
             <div className="flex items-center gap-4">
-              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: theme.primary }}></div>
+              <div className="w-2 h-2 " style={{ backgroundColor: theme.primary }}></div>
               <h2 className="text-xs font-bold uppercase tracking-widest opacity-40">The Challenge</h2>
             </div>
             <div className="prose prose-invert prose-lg max-w-none">
@@ -90,20 +93,41 @@ const DefaultProjectLayout: React.FC<DefaultProjectLayoutProps> = ({ project, th
             </div>
           </section>
 
-          <section id="approach" className="space-y-12 p-10 md:p-14 rounded-[3rem] border border-white/5" style={{ backgroundColor: `${theme.primary}05` }}>
+          <section id="approach" className="space-y-12 p-10 md:p-14 border-4 border-black" style={{ backgroundColor: 'white', boxShadow: '12px 12px 0px 0px rgba(0,0,0,1)' }}>
             <div className="space-y-8">
-              <h2 className="text-3xl font-black tracking-tight" style={{ color: theme.glassHeadingColor }}>The Approach</h2>
-              <Paragraph theme={pageContextTheme} variant="primary" isHtml className="text-lg md:text-xl leading-relaxed">
+              <h2 className="text-3xl font-black tracking-tight uppercase" style={{ color: 'black' }}>Strategic Approach</h2>
+              <Paragraph theme={pageContextTheme} variant="primary" isHtml className="text-lg md:text-xl leading-relaxed font-bold opacity-80">
                 {project.solution}
               </Paragraph>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-8 border-t-4 border-black">
+              <div className="space-y-4">
+                 <div className="aspect-square border-4 border-black p-4 bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <UserInterviewIllustration />
+                 </div>
+                 <p className="text-xs font-black uppercase tracking-widest text-center">User Research</p>
+              </div>
+              <div className="space-y-4">
+                 <div className="aspect-square border-4 border-black p-4 bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <DataAnalysisIllustration />
+                 </div>
+                 <p className="text-xs font-black uppercase tracking-widest text-center">Data Analysis</p>
+              </div>
+              <div className="space-y-4">
+                 <div className="aspect-square border-4 border-black p-4 bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+                    <UserJourneyIllustration />
+                 </div>
+                 <p className="text-xs font-black uppercase tracking-widest text-center">Journey Mapping</p>
+              </div>
             </div>
 
             {project.detailedMethodology && project.detailedMethodology.length > 0 && (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8">
                 {project.detailedMethodology.map((m, i) => (
-                  <div key={i} className="p-8 rounded-3xl border border-white/10 backdrop-blur-md transition-all hover:border-white/20" style={{ backgroundColor: 'rgba(255,255,255,0.03)' }}>
-                    <p className="text-lg font-bold tracking-tight mb-2" style={{ color: theme.primary }}>{m.split(':')[0]}</p>
-                    <p className="text-sm opacity-60 leading-relaxed font-medium">{m.split(':')[1] || m}</p>
+                  <div key={i} className="p-8 border-2 border-black bg-[#F8F9FA] transition-all hover:bg-white">
+                    <p className="text-lg font-black tracking-tighter mb-2 uppercase" style={{ color: 'black' }}>{m.split(':')[0]}</p>
+                    <p className="text-sm opacity-60 leading-relaxed font-bold">{m.split(':')[1] || m}</p>
                   </div>
                 ))}
               </div>
@@ -112,7 +136,7 @@ const DefaultProjectLayout: React.FC<DefaultProjectLayoutProps> = ({ project, th
 
           <section id="impact" className="space-y-10">
             <div className="flex items-center gap-4">
-              <div className="w-2 h-2 rounded-full" style={{ backgroundColor: theme.secondary }}></div>
+              <div className="w-2 h-2 " style={{ backgroundColor: theme.secondary }}></div>
               <h2 className="text-xs font-bold uppercase tracking-widest opacity-40">Impact & Results</h2>
             </div>
             <Paragraph theme={pageContextTheme} variant="primary" isHtml className="text-4xl md:text-5xl font-black tracking-tighter leading-tight" style={{ color: theme.primary }}>

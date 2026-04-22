@@ -10,11 +10,8 @@ interface SectionHeadingProps {
 
 const SectionHeading: React.FC<SectionHeadingProps> = ({ children, className, theme }) => (
   <h2 
-    className={`text-2xl md:text-3xl lg:text-4xl font-bold mb-5 md:mb-6 tracking-tight ${className || ''}`} 
-    // This component will be used with pageContextTheme or with original theme.
-    // If used with pageContextTheme, theme.glassHeadingColor is mapped to theme.headingColor.
-    // If used on a glass card (original theme), theme.glassHeadingColor is the correct glass heading color.
-    style={{ color: theme.glassHeadingColor }} 
+    className={`text-2xl md:text-3xl lg:text-4xl font-black mb-8 md:mb-10 tracking-tighter uppercase border-l-8 border-black pl-6 ${className || ''}`}
+    style={{ color: 'black' }}
   >
     {children}
   </h2>

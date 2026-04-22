@@ -71,10 +71,10 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, theme, t
         <div className="flex justify-start mb-12">
           <button
             onClick={onBack}
-            className="flex items-center gap-3 px-6 py-3 rounded-full text-sm font-bold uppercase tracking-widest transition-all duration-300 backdrop-blur-xl border border-white/10 shadow-2xl group active:scale-95"
+            className="flex items-center gap-3 px-6 py-3 text-[10px] font-black uppercase tracking-widest border-4 border-black bg-white transition-all hover:-translate-x-1 hover:-translate-y-1 active:translate-x-0 active:translate-y-0"
             style={{ 
-              backgroundColor: `${theme.primary}15`,
-              color: theme.primary,
+              color: 'black',
+              boxShadow: '4px 4px 0px 0px rgba(0,0,0,1)',
             }}
           >
             <ChevronLeftIcon className="h-4 w-4 transition-transform duration-300 group-hover:-translate-x-1" />
@@ -87,9 +87,9 @@ const ProjectDetail: React.FC<ProjectDetailProps> = ({ project, onBack, theme, t
         </div>
 
         {otherProjects.length > 0 && (
-          <section className="mt-40 pt-24" style={{borderTop: `1px solid ${theme.glassBorder}`}}>
-            <h3 className="text-4xl md:text-5xl font-black mb-20 text-center tracking-tighter" style={{color: theme.glassHeadingColor}}>
-              Next Case Studies
+          <section className="mt-40 pt-24 border-t-8 border-black">
+            <h3 className="text-4xl md:text-5xl lg:text-7xl font-black mb-20 text-center tracking-tighter uppercase" style={{color: 'black'}}>
+              Explore More
             </h3>
             <div className={`grid grid-cols-1 ${otherProjects.length === 2 ? 'sm:grid-cols-2' : ''} ${otherProjects.length >= 3 ? 'sm:grid-cols-2 lg:grid-cols-3' : ''} gap-8`}>
               {otherProjects.map(p => (

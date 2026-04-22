@@ -193,7 +193,7 @@ export function AffinityAnalysisCard() {
   return (
     <div className="relative w-full h-full min-h-[400px] md:min-h-[500px] flex items-center justify-center p-4 md:p-8">
       {/* Background grid */}
-      <div className="absolute inset-0 overflow-hidden rounded-3xl">
+      <div className="absolute inset-0 overflow-hidden ">
         <div className="absolute inset-0 bg-[linear-gradient(to_right,hsl(var(--border))_1px,transparent_1px),linear-gradient(to_bottom,hsl(var(--border))_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_80%_50%_at_50%_50%,#000_70%,transparent_110%)] opacity-20" />
       </div>
 
@@ -211,7 +211,7 @@ export function AffinityAnalysisCard() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: canvasIndex * 0.1, duration: 0.6 }}
           >
-            <div className="relative h-full bg-card/80 backdrop-blur-sm rounded-2xl p-2 md:p-4 overflow-hidden border border-border/50 shadow-sm">
+            <div className="relative h-full bg-card/80   p-2 md:p-4 overflow-hidden border border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
               {/* Canvas header */}
               <div className="flex items-center gap-1 md:gap-2 mb-1 md:mb-2">
                 <canvas.icon className="w-2.5 h-2.5 md:w-3.5 md:h-3.5 text-primary/70" />
@@ -232,7 +232,7 @@ export function AffinityAnalysisCard() {
                   return (
                     <motion.div
                       key={noteIndex}
-                      className="bg-primary/15 dark:bg-primary/25 rounded-full px-1.5 md:px-2.5 py-0.5 md:py-1 text-[7px] md:text-[8px] font-medium text-foreground/70"
+                      className="bg-primary/15 dark:bg-primary/25  px-1.5 md:px-2.5 py-0.5 md:py-1 text-[7px] md:text-[8px] font-medium text-foreground/70"
                       initial={{
                         opacity: 0,
                         scale: 0.3,
@@ -274,7 +274,7 @@ export function AffinityAnalysisCard() {
         <div className="relative">
           {/* Glow effect */}
           <motion.div
-            className="absolute inset-0 bg-primary/15 dark:bg-primary/25 rounded-full blur-2xl"
+            className="absolute inset-0 bg-primary/15 dark:bg-primary/25  "
             animate={{
               scale: [1, 1.2, 1],
               opacity: [0.2, 0.4, 0.2],

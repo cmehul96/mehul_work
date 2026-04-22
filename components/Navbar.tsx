@@ -41,21 +41,19 @@ const Navbar: React.FC<NavbarProps> = ({ navItems, theme, onLogoClick, onNavItem
   return (
     <div className="fixed top-6 left-0 right-0 z-50 flex justify-center pointer-events-none">
       <nav
-        className={`pointer-events-auto px-2 py-2 rounded-full transition-all duration-300 ease-in-out border shadow-2xl`}
+        className={`pointer-events-auto px-2 py-1 transition-all duration-300 ease-in-out border-black bg-white`}
         style={{
-          backgroundColor: theme.glassBg,
-          backdropFilter: 'blur(20px) saturate(180%)',
-          WebkitBackdropFilter: 'blur(20px) saturate(180%)',
-          borderColor: theme.glassBorder,
-          boxShadow: isScrolled ? theme.shadows.xl : theme.shadows.md,
-          transform: isScrolled ? 'scale(0.98)' : 'scale(1)',
+          borderWidth: theme.pixelBorderWidth,
+          borderStyle: 'solid',
+          boxShadow: isScrolled ? theme.pixelShadowMd : theme.pixelShadowSm,
+          transform: isScrolled ? 'translateY(0)' : 'translateY(-4px)',
         }}
       >
         <div className="flex items-center gap-1">
-          <div className="flex items-center px-4 mr-2 border-r border-slate-200 dark:border-slate-800">
+          <div className="flex items-center px-4 mr-2 border-r-4 border-black">
             <a
               href="#home"
-              className="text-sm font-bold tracking-tight transition-colors duration-200"
+              className="text-base font-black tracking-tighter transition-colors duration-200 uppercase"
               style={{ color: theme.primary }}
               onClick={(e) => {
                 e.preventDefault();
@@ -74,23 +72,12 @@ const Navbar: React.FC<NavbarProps> = ({ navItems, theme, onLogoClick, onNavItem
                 <a
                   key={item.name}
                   href={item.href}
-                  className="px-4 py-2 rounded-full text-xs font-semibold uppercase tracking-wider transition-all duration-200 ease-in-out"
+                  className="px-4 py-2 text-[10px] font-black uppercase tracking-widest transition-all duration-200 ease-in-out border-2 border-transparent hover:border-black hover:text-white hover:bg-[var(--hover-bg)]"
                   style={{
-                    color: isActive ? theme.primary : navTextColor,
-                    backgroundColor: isActive ? activeBgColor : 'transparent',
-                  }}
-                  onMouseEnter={(e) => {
-                    if (!isActive) {
-                      e.currentTarget.style.color = hoverTextColor;
-                      e.currentTarget.style.backgroundColor = hoverBgColor;
-                    }
-                  }}
-                  onMouseLeave={(e) => {
-                    if (!isActive) {
-                      e.currentTarget.style.color = navTextColor;
-                      e.currentTarget.style.backgroundColor = 'transparent';
-                    }
-                  }}
+                    color: isActive ? 'white' : 'black',
+                    backgroundColor: isActive ? 'black' : 'transparent',
+                    '--hover-bg': theme.secondary,
+                  } as any}
                   onClick={(e) => {
                     e.preventDefault();
                     onNavItemClick(item.href);
@@ -106,8 +93,8 @@ const Navbar: React.FC<NavbarProps> = ({ navItems, theme, onLogoClick, onNavItem
           <div className="flex items-center gap-1">
             <button
               onClick={toggleThemeMode}
-              className="p-2 rounded-full hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors"
-              style={{ color: navTextColor }}
+              className="p-2 border-2 border-transparent hover:border-black hover:bg-[#4285F4] hover:text-white transition-all"
+              style={{ color: 'black' }}
               aria-label="Toggle theme"
             >
               {themeMode === 'light' ? <MoonIcon className="h-4 w-4" /> : <SunIcon className="h-4 w-4" />}
@@ -115,20 +102,47 @@ const Navbar: React.FC<NavbarProps> = ({ navItems, theme, onLogoClick, onNavItem
             <div className="md:hidden">
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="p-2 rounded-full transition-colors"
-                style={{ color: navTextColor }}
+                className="p-2 transition-colors border-2 border-black ml-1"
+                style={{ color: 'black' }}
               >
                 <svg className="h-5 w-5" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                   {isOpen ? (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="4" d="M6 18L18 6M6 6l12 12" />
                   ) : (
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="4" d="M4 6h16M4 12h16M4 18h16" />
                   )}
                 </svg>
               </button>
             </div>
           </div>
         </div>
+
+        {/* Mobile Menu */}
+        {isOpen && (
+          <div className="md:hidden mt-2 bg-white border-4 border-black p-4 flex flex-col gap-2" style={{ boxShadow: '8px 8px 0px 0px rgba(0,0,0,1)' }}>
+            {navItems.map((item) => {
+              const isActive = item.href === `#${activeSectionId}`;
+              return (
+                <a
+                  key={item.name}
+                  href={item.href}
+                  className="px-4 py-3 text-xs font-black uppercase tracking-widest border-2 border-black"
+                  style={{
+                    color: isActive ? 'white' : 'black',
+                    backgroundColor: isActive ? 'black' : 'white',
+                  }}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onNavItemClick(item.href);
+                    setIsOpen(false);
+                  }}
+                >
+                  {item.name}
+                </a>
+              );
+            })}
+          </div>
+        )}
       </nav>
     </div>
   );

@@ -111,9 +111,9 @@ export function ResearchFoundationsShowcase() {
                                 <div className="flex gap-6 lg:gap-8">
                                     {/* Icon Column */}
                                     <div className="flex flex-col items-center">
-                                        <div className={`w-12 h-12 rounded-2xl flex items-center justify-center transition-all duration-500 ${activeStep === idx
-                                            ? "bg-primary text-primary-foreground shadow-lg shadow-primary/20 scale-110"
-                                            : "bg-background border border-border/40 text-muted-foreground"
+                                        <div className={`w-12 h-12  flex items-center justify-center transition-all duration-500 ${activeStep === idx
+                                            ? "bg-primary text-primary-foreground shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]/20 scale-110"
+                                            : "bg-background border border-black text-muted-foreground"
                                             }`}>
                                             <step.icon className="w-6 h-6" />
                                         </div>
@@ -170,7 +170,7 @@ export function ResearchFoundationsShowcase() {
                                     transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
                                     className="w-full relative"
                                 >
-                                    <div className="relative overflow-hidden rounded-[32px] bg-card/60 backdrop-blur-sm p-4 lg:p-8 border border-border/40">
+                                    <div className="relative overflow-hidden  bg-card/60  p-4 lg:p-8 border border-black">
                                         {(() => {
                                             const Component = steps[activeStep].component;
                                             return <Component />;
@@ -191,7 +191,7 @@ export function ResearchFoundationsShowcase() {
                             {/* Step Text */}
                             <div className="space-y-4">
                                 <div className="flex items-center gap-4">
-                                    <div className="w-10 h-10 rounded-xl bg-primary text-primary-foreground flex items-center justify-center shadow-lg shadow-primary/20">
+                                    <div className="w-10 h-10  bg-primary text-primary-foreground flex items-center justify-center shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]/20">
                                         <step.icon className="w-5 h-5" />
                                     </div>
                                     <span className="text-[10px] font-black text-muted-foreground/60 uppercase tracking-[0.2em]">{step.label}</span>
@@ -203,7 +203,7 @@ export function ResearchFoundationsShowcase() {
                             </div>
 
                             {/* Step Illustration */}
-                            <div className="relative overflow-hidden rounded-[24px] bg-card/60 backdrop-blur-sm p-3 border border-border/40">
+                            <div className="relative overflow-hidden  bg-card/60  p-3 border border-black">
                                 {(() => {
                                     const Component = step.component;
                                     return <Component />;

@@ -18,9 +18,9 @@ import { cn } from "@/lib/utils";
 
 // --- Helper UI Components ---
 
-function QuoteBlock({ quote, author, role, blurred = false }: { quote: React.ReactNode, author: React.ReactNode, role: React.ReactNode, blurred?: boolean }) {
+function QuoteBlock({ quote, author, role }: { quote: React.ReactNode, author: React.ReactNode, role: React.ReactNode }) {
     return (
-        <blockquote className={cn("my-8 pl-6 md:pl-8 py-2 border-l-[3px] border-primary relative", blurred && "blur-md pointer-events-none opacity-40 select-none")}>
+        <blockquote className="my-8 pl-6 md:pl-8 py-2 border-l-[3px] border-primary relative">
             <div className="absolute -left-3 top-0 text-7xl text-primary/10 font-spectral leading-none">"</div>
             <p className="text-base md:text-lg italic font-normal text-muted-foreground leading-relaxed mb-4 font-spectral tracking-normal">"{quote}"</p>
             <footer className="text-sm font-semibold tracking-wide uppercase text-muted-foreground flex items-center gap-2 font-sans">
@@ -44,7 +44,7 @@ function ExpandableQuotes({ topQuotes, hiddenQuotes }: { topQuotes: React.ReactN
                     <div className={cn("overflow-hidden transition-all duration-700 ease-in-out will-change-[max-height,opacity]", expanded ? "max-h-[3000px] opacity-100" : "max-h-0 opacity-0 pointer-events-none")}>
                         {hiddenQuotes}
                     </div>
-                    <Button variant="ghost" size="sm" className="w-full mt-4 text-muted-foreground hover:text-primary transition-colors bg-primary/5 hover:bg-primary/10 rounded-xl font-sans" onClick={() => setExpanded(!expanded)}>
+                    <Button variant="ghost" size="sm" className="w-full mt-4 text-muted-foreground hover:text-primary transition-colors bg-primary/5 hover:bg-primary/10  font-sans" onClick={() => setExpanded(!expanded)}>
                         {expanded ? "Show Less" : "See More Quotes"}
                     </Button>
                 </>
@@ -53,11 +53,11 @@ function ExpandableQuotes({ topQuotes, hiddenQuotes }: { topQuotes: React.ReactN
     );
 }
 
-function InsightSection({ label, title, blurred = false, children }: { label: string, title: string, blurred?: boolean, children: React.ReactNode }) {
+function InsightSection({ label, title, children }: { label: string, title: string, children: React.ReactNode }) {
     return (
-        <div className={cn("mb-20", blurred && "blur-[6px] pointer-events-none opacity-30 select-none")}>
+        <div className="mb-20">
             <div className="flex flex-col mb-8">
-                <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest mb-4 w-fit font-sans">
+                <div className="inline-flex items-center gap-2 px-3 py-1.5  bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest mb-4 w-fit font-sans">
                     {label}
                 </div>
                 <h3 className="text-2xl md:text-4xl font-bold tracking-tight leading-[1.2] font-sans text-foreground/90">{title}</h3>
@@ -74,8 +74,8 @@ function TrustBarrierInfographic() {
         <div className="w-full my-20 md:my-32 relative font-sans overflow-hidden">
             
             {/* Ambient Lighting flowing freely on the page */}
-            <div className="absolute top-0 right-0 p-20 md:p-32 bg-primary/5 rounded-full blur-[100px] md:blur-[150px] pointer-events-none -z-10"></div>
-            <div className="absolute bottom-1/4 left-0 p-20 md:p-32 bg-red-500/5 rounded-full blur-[100px] md:blur-[150px] pointer-events-none -z-10"></div>
+            <div className="absolute top-0 right-0 p-20 md:p-32 bg-primary/5   md: pointer-events-none -z-10"></div>
+            <div className="absolute bottom-1/4 left-0 p-20 md:p-32 bg-red-500/5   md: pointer-events-none -z-10"></div>
             
             <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center font-sans perspective-[2000px] px-8 md:px-12 py-10">
 
@@ -91,10 +91,10 @@ function TrustBarrierInfographic() {
                     
                     <div className="w-24 h-24 md:w-56 md:h-56 perspective-[2000px] relative z-50 flex justify-center items-center shrink-0">
                         <div 
-                            className="w-full h-full bg-gradient-to-br from-muted-foreground/20 to-muted-foreground/10 backdrop-blur-xl border border-border/40 rounded-[1rem] md:rounded-[2.5rem] shadow-xl transition-transform duration-700 hover:-translate-y-2 md:hover:-translate-y-4 flex items-center justify-center relative"
+                            className="w-full h-full bg-gradient-to-br from-muted-foreground/20 to-muted-foreground/10  border border-border/40  md: shadow-xl transition-transform duration-700 hover:-translate-y-2 md:hover:-translate-y-4 flex items-center justify-center relative"
                             style={{ transform: "rotateX(60deg) rotateZ(-45deg)" }}
                         >
-                            <div className="absolute inset-0 rounded-[1rem] md:rounded-[2.5rem] border-b-[2px] md:border-b-[5px] border-l-[2px] md:border-l-[5px] border-muted-foreground/20 pointer-events-none"></div>
+                            <div className="absolute inset-0  md: border-b-[2px] md:border-b-[5px] border-l-[2px] md:border-l-[5px] border-muted-foreground/20 pointer-events-none"></div>
                             <span className="text-xl md:text-4xl font-black text-muted-foreground/40 rotate-[45deg] -skew-x-[15deg]">L4</span>
                         </div>
                     </div>
@@ -108,10 +108,10 @@ function TrustBarrierInfographic() {
                     
                     <div className="w-24 h-24 md:w-56 md:h-56 perspective-[2000px] relative z-40 flex justify-center items-center shrink-0">
                         <div 
-                            className="w-full h-full bg-gradient-to-br from-primary/60 to-primary/40 backdrop-blur-xl border border-primary/40 rounded-[1rem] md:rounded-[2.5rem] shadow-[0_15px_30px_rgba(0,0,0,0.15)] transition-transform duration-700 hover:-translate-y-2 md:hover:-translate-y-4 flex items-center justify-center relative"
+                            className="w-full h-full bg-gradient-to-br from-primary/60 to-primary/40  border border-primary/40  md: shadow-[0_15px_30px_rgba(0,0,0,0.15)] transition-transform duration-700 hover:-translate-y-2 md:hover:-translate-y-4 flex items-center justify-center relative"
                             style={{ transform: "rotateX(60deg) rotateZ(-45deg)" }}
                         >
-                            <div className="absolute inset-0 rounded-[1rem] md:rounded-[2.5rem] border-b-[2px] md:border-b-[5px] border-l-[2px] md:border-l-[5px] border-primary/30 pointer-events-none"></div>
+                            <div className="absolute inset-0  md: border-b-[2px] md:border-b-[5px] border-l-[2px] md:border-l-[5px] border-primary/30 pointer-events-none"></div>
                             <span className="text-xl md:text-4xl font-black text-primary-foreground/60 rotate-[45deg] -skew-x-[15deg]">L3</span>
                         </div>
                     </div>
@@ -129,7 +129,7 @@ function TrustBarrierInfographic() {
                 <div className="grid grid-cols-[1fr_96px_1fr] md:grid-cols-[1fr_224px_1fr] w-full items-center relative z-30 -mt-[45px] md:-mt-[110px]">
                     <div className="w-full flex justify-end pr-6 md:pr-20 text-right min-w-0">
                         <div className="relative w-full max-w-[140px] md:max-w-none ml-auto flex flex-col items-end">
-                            <span className="text-[7.5px] md:text-xs font-black text-red-500 uppercase tracking-widest bg-red-500/10 border border-red-500/20 px-2 py-1 md:px-4 md:py-2 rounded-lg md:rounded-xl backdrop-blur-md flex flex-row md:flex-col items-center md:items-end gap-1 md:gap-0 whitespace-nowrap">
+                            <span className="text-[7.5px] md:text-xs font-black text-red-500 uppercase tracking-widest bg-red-500/10 border border-red-500/20 px-2 py-1 md:px-4 md:py-2  md:  flex flex-row md:flex-col items-center md:items-end gap-1 md:gap-0 whitespace-nowrap">
                                 <div className="flex items-center gap-1">
                                     <AlertTriangle className="w-2.5 h-2.5 md:w-4 md:h-4"/> 
                                     <span>The Trust</span>
@@ -141,7 +141,7 @@ function TrustBarrierInfographic() {
                     
                     <div className="w-24 h-24 md:w-56 md:h-56 perspective-[2000px] relative z-30 flex justify-center items-center shrink-0">
                         <div 
-                            className="w-full h-full bg-red-500/10 backdrop-blur-md border-[2px] md:border-[3px] border-dashed border-red-500/40 rounded-[1rem] md:rounded-[2.5rem] shadow-[0_0_30px_rgba(239,68,68,0.2)] animate-pulse flex items-center justify-center relative"
+                            className="w-full h-full bg-red-500/10  border-[2px] md:border-[3px] border-dashed border-red-500/40  md: shadow-[0_0_30px_rgba(239,68,68,0.2)] animate-pulse flex items-center justify-center relative"
                             style={{ transform: "rotateX(60deg) rotateZ(-45deg)" }}
                         >
                         </div>
@@ -156,10 +156,10 @@ function TrustBarrierInfographic() {
                     
                     <div className="w-24 h-24 md:w-56 md:h-56 perspective-[2000px] relative z-20 flex justify-center items-center shrink-0">
                         <div 
-                            className="w-full h-full bg-gradient-to-br from-primary/30 to-primary/10 backdrop-blur-xl border border-primary/20 rounded-[1rem] md:rounded-[2.5rem] shadow-[0_15px_30px_rgba(0,0,0,0.1)] transition-transform duration-700 hover:-translate-y-2 md:hover:-translate-y-4 flex items-center justify-center relative"
+                            className="w-full h-full bg-gradient-to-br from-primary/30 to-primary/10  border border-primary/20  md: shadow-[0_15px_30px_rgba(0,0,0,0.1)] transition-transform duration-700 hover:-translate-y-2 md:hover:-translate-y-4 flex items-center justify-center relative"
                             style={{ transform: "rotateX(60deg) rotateZ(-45deg)" }}
                         >
-                            <div className="absolute inset-0 rounded-[1rem] md:rounded-[2.5rem] border-b-[2px] md:border-b-[5px] border-l-[2px] md:border-l-[5px] border-primary/20 pointer-events-none"></div>
+                            <div className="absolute inset-0  md: border-b-[2px] md:border-b-[5px] border-l-[2px] md:border-l-[5px] border-primary/20 pointer-events-none"></div>
                             <span className="text-xl md:text-4xl font-black text-primary/40 rotate-[45deg] -skew-x-[15deg]">L2</span>
                         </div>
                     </div>
@@ -185,10 +185,10 @@ function TrustBarrierInfographic() {
                     
                     <div className="w-24 h-24 md:w-56 md:h-56 perspective-[2000px] relative z-10 flex justify-center items-center shrink-0">
                         <div 
-                            className="w-full h-full bg-gradient-to-br from-primary/10 to-primary/5 backdrop-blur-xl border border-primary/10 rounded-[1rem] md:rounded-[2.5rem] shadow-[0_15px_30px_rgba(0,0,0,0.05)] transition-transform duration-700 hover:-translate-y-2 md:hover:-translate-y-4 flex items-center justify-center relative"
+                            className="w-full h-full bg-gradient-to-br from-primary/10 to-primary/5  border border-primary/10  md: shadow-[0_15px_30px_rgba(0,0,0,0.05)] transition-transform duration-700 hover:-translate-y-2 md:hover:-translate-y-4 flex items-center justify-center relative"
                             style={{ transform: "rotateX(60deg) rotateZ(-45deg)" }}
                         >
-                            <div className="absolute inset-0 rounded-[1rem] md:rounded-[2.5rem] border-b-[2px] md:border-b-[5px] border-l-[2px] md:border-l-[5px] border-primary/10 pointer-events-none"></div>
+                            <div className="absolute inset-0  md: border-b-[2px] md:border-b-[5px] border-l-[2px] md:border-l-[5px] border-primary/10 pointer-events-none"></div>
                             <span className="text-xl md:text-4xl font-black text-primary/30 rotate-[45deg] -skew-x-[15deg]">L1</span>
                         </div>
                     </div>
@@ -204,61 +204,13 @@ function TrustBarrierInfographic() {
 // --- Main Page ---
 
 export default function AIInvestingLevelBasedReportPage() {
-    const [isUnlocked, setIsUnlocked] = useState(false);
+    const isUnlocked = true;
     const [copied, setCopied] = useState(false);
-    
-    const [name, setName] = useState("");
-    const [email, setEmail] = useState("");
-    const [error, setError] = useState<string | null>(null);
-    const [submitting, setSubmitting] = useState(false);
 
     const handleShare = () => {
         navigator.clipboard.writeText(window.location.href);
         setCopied(true);
         setTimeout(() => setCopied(false), 2000);
-    };
-
-    const handleUnlock = async (e: React.FormEvent) => {
-        e.preventDefault();
-
-        const personalDomains = ["gmail.com", "yahoo.com", "outlook.com", "hotmail.com", "icloud.com", "protonmail.com", "rediffmail.com", "aol.com"];
-        const domain = email.split("@")[1]?.toLowerCase();
-
-        if (domain && personalDomains.includes(domain)) {
-            setError("Please provide a valid work email address.");
-            return;
-        }
-
-        if (!name.trim()) {
-            setError("Please enter your name.");
-            return;
-        }
-
-        if (email) {
-            setSubmitting(true);
-            setError(null);
-            try {
-                const res = await fetch("/api/report-register", {
-                    method: "POST",
-                    headers: { "Content-Type": "application/json" },
-                    body: JSON.stringify({
-                        name: name.trim(),
-                        email: email.trim(),
-                        reportName: "AI Adoption in Mass Affluent Investors (Story Mode)",
-                    }),
-                });
-                const data = await res.json();
-                if (!res.ok) {
-                    setError(data.error || "Something went wrong. Please try again.");
-                    return;
-                }
-                setIsUnlocked(true);
-            } catch {
-                setError("Network error. Please try again.");
-            } finally {
-                setSubmitting(false);
-            }
-        }
     };
 
     const participants = [
@@ -278,8 +230,8 @@ export default function AIInvestingLevelBasedReportPage() {
     return (
         <main className="min-h-screen bg-background text-foreground font-spectral selection:bg-primary/20">
             {/* Header */}
-            <header className="h-16 w-full flex items-center justify-between px-6 md:px-12 border-b border-border/5 bg-background/95 backdrop-blur-md sticky top-0 z-50 font-sans">
-                <Button variant="ghost" size="icon" className="rounded-full hover:bg-primary/5 group" asChild>
+            <header className="h-16 w-full flex items-center justify-between px-6 md:px-12 border-b border-border/5 bg-background/95  sticky top-0 z-50 font-sans">
+                <Button variant="ghost" size="icon" className=" hover:bg-primary/5 group" asChild>
                     <Link href="/reports">
                         <ArrowLeft className="h-5 w-5 transition-transform group-hover:-translate-x-1" />
                     </Link>
@@ -296,7 +248,7 @@ export default function AIInvestingLevelBasedReportPage() {
                     <Button 
                         variant="outline" 
                         size="sm" 
-                        className={cn("rounded-full gap-2 transition-all", copied && "bg-green-500/10 text-green-600 border-green-500/20")}
+                        className={cn(" gap-2 transition-all", copied && "bg-green-500/10 text-green-600 border-green-500/20")}
                         onClick={handleShare}
                     >
                         {copied ? <Check className="w-4 h-4" /> : <Share2 className="w-4 h-4" />} 
@@ -310,7 +262,7 @@ export default function AIInvestingLevelBasedReportPage() {
             <div className="w-full bg-muted/10 border-b border-border/10 font-sans pt-12 pb-20 px-6">
                 <div className="max-w-4xl mx-auto flex flex-col items-center text-center">
                     <div className="flex items-center gap-3 mb-8">
-                        <span className="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest rounded-full font-sans">
+                        <span className="px-3 py-1 bg-primary/10 text-primary text-[10px] font-black uppercase tracking-widest  font-sans">
                             UX Research
                         </span>
                         <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground/60">April 2026</span>
@@ -324,7 +276,7 @@ export default function AIInvestingLevelBasedReportPage() {
                         Analyzing the trust barrier preventing AI from transforming into an autonomous wealth advisor.
                     </p>
 
-                    <div className="w-full mt-8 rounded-[2rem] overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
+                    <div className="w-full mt-8  overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
                         <Image 
                             src={heroBanner} 
                             alt="UX Research Hero Banner" 
@@ -340,7 +292,7 @@ export default function AIInvestingLevelBasedReportPage() {
             <article className="max-w-3xl mx-auto px-6 py-12 font-sans">
                 
                 {/* TOC */}
-                <div className="mb-16 p-8 rounded-3xl bg-primary/[0.02] border border-primary/10 font-sans">
+                <div className="mb-16 p-8  bg-primary/[0.02] border border-primary/10 font-sans">
                     <div className="text-[10px] font-black uppercase tracking-widest text-primary mb-6">Table of Contents</div>
                     <ul className="space-y-4 text-base font-bold text-foreground/80">
                         <li><a href="#executive-summary" className="flex items-center gap-4 hover:text-primary transition-colors hover:translate-x-1 transform duration-200">Executive Summary</a></li>
@@ -375,7 +327,7 @@ export default function AIInvestingLevelBasedReportPage() {
 
                 <section id="level-1" className="mb-20 relative">
                     <InsightSection label="Level 1: The Copilot" title="AI is treated as a Research Accelerator, not a Decision-Maker.">
-                        <div className="w-full my-8 rounded-[2rem] overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
+                        <div className="w-full my-8  overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
                             <Image 
                                 src={insight1Image} 
                                 alt="AI as a Research Accelerator Visualization" 
@@ -409,7 +361,7 @@ export default function AIInvestingLevelBasedReportPage() {
 
                     <div id="level-2" className="scroll-mt-32">
                         <InsightSection label="Level 2: The Strategist" title="Accuracy Fears hit the wall of high financial stakes.">
-                            <div className="w-full my-12 rounded-[2rem] overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
+                            <div className="w-full my-12  overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
                                 <Image 
                                     src={insight2Image} 
                                     alt="Accuracy and Verification Trends" 
@@ -426,7 +378,7 @@ export default function AIInvestingLevelBasedReportPage() {
                         <ExpandableQuotes 
                             topQuotes={
                                 <>
-                                    <QuoteBlock quote="AI can hallucinate. So agents can hallucinate... usually is good to do is have contrasting agents debate out certain things and keep them grounded... I usually don't trust LLMs recommending stocks as such." author="Aarav" role="Product Manager, 26" />
+                                    <QuoteBlock quote="AI can hallucinate. So agents can hallucinate... usually is good to do is have contrasting agents debate out certain things and keep them grounded. I usually don't trust LLMs recommending stocks as such." author="Aarav" role="Product Manager, 26" />
                                     <QuoteBlock quote="I don't think AIs are smart enough to process complex data points yet. They can be blindsided... I need fundamental research backed by data, and not just made up hallucinated data—actual real data." author="Hari" role="Software Dev, 29" />
                                 </>
                             }
@@ -440,13 +392,13 @@ export default function AIInvestingLevelBasedReportPage() {
                         />
                         
                         <div className="pt-12 mt-12 border-t border-border/10 font-sans">
-                            <div className="bg-muted/30 p-8 md:p-10 rounded-[2rem]">
+                            <div className="bg-muted/30 p-8 md:p-10 ">
                                 <div className="inline-flex items-center gap-2 text-primary font-black uppercase tracking-widest mb-3 text-[10px] font-sans">
                                     <Search className="w-3.5 h-3.5" /> Verification Net
                                 </div>
                                 <h4 className="font-bold text-2xl md:text-3xl mb-6 tracking-tight font-sans text-foreground">Human Social Proof</h4>
                                 
-                                <div className="w-full rounded-2xl overflow-hidden mb-8 shadow-xl shadow-black/5">
+                                <div className="w-full  overflow-hidden mb-8 shadow-xl shadow-black/5">
                                     <Image src={insight5Image} alt="Social Proof" className="w-full h-auto object-cover hover:scale-105 transition-transform duration-700" quality={100} />
                                 </div>
 
@@ -473,146 +425,60 @@ export default function AIInvestingLevelBasedReportPage() {
                     </InsightSection>
                 </div>
 
-                    {/* Paywall Container */}
-                    {!isUnlocked ? (
-                        <div className="relative mt-20 font-sans">
-                            {/* Blurred Teaser Content */}
-                            <div className="pointer-events-none select-none">
-                                <InsightSection label="Level 3: The Rule-Based Assistant" title="The ultimate trust signal is 'Custom Agentic Control'." blurred={true}>
-                                    <div className="w-full my-8 rounded-[2rem] overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5 blur-md opacity-50">
-                                        <Image 
-                                            src={insight3Image} 
-                                            alt="Gated Insight Visualization" 
-                                            className="w-full h-auto object-cover" 
-                                            quality={100}
-                                        />
-                                    </div>
-                                    <p className="blur-sm opacity-50 font-spectral">
-                                        The highest level of satisfaction and trust in AI came from a user who built and controlled their own parameters, effectively stripping the AI of autonomous strategy and utilizing it purely as a deterministic execution and scraping engine based on their own rules.
-                                    </p>
-                                    <QuoteBlock quote="I've actually built my own trading agent..." author="Aarav" role="Product Manager" blurred={true} />
-                                </InsightSection>
+                    <div id="level-3" className="scroll-mt-32">
+                        <InsightSection label="Level 3: The Rule-Based Assistant" title="The ultimate trust signal is 'Custom Agentic Control'." >
+                            <div className="w-full my-8 border-4 border-black overflow-hidden bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                                <Image
+                                    src={insight3Image}
+                                    alt="Trust Mapping: Agentic Control vs Generic Prompting"
+                                    className="w-full h-auto object-cover"
+                                    quality={100}
+                                />
                             </div>
-                            
-                            {/* Paywall Overlay */}
-                            <div className="absolute inset-x-0 -top-32 bottom-0 bg-gradient-to-t from-background via-background/95 to-transparent z-10 flex flex-col justify-center items-center">
-                                <div className="p-8 md:p-12 mt-16 max-w-xl w-full rounded-[2.5rem] bg-background shadow-2xl shadow-primary/5 flex flex-col items-center text-center font-sans border-t border-border/10">
-                                    <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary/10 text-primary text-xs font-black uppercase tracking-widest mb-6">
-                                        <Lock className="w-3.5 h-3.5" /> Premium Content
-                                    </div>
-                                    <h3 className="text-3xl md:text-4xl font-bold tracking-tight mb-4 font-sans text-foreground">
-                                        Enter your Name & Work Email to Unlock
-                                    </h3>
-                                    <p className="text-muted-foreground font-normal mb-10 max-w-sm text-base md:text-lg leading-relaxed">
-                                        Gain full access to the Level 3 & 4 insights, strategic frameworks, and research efficiency metrics.
-                                    </p>
-                                    
-                                    <form onSubmit={handleUnlock} className="w-full flex flex-col gap-4">
-                                        <div className="relative">
-                                            <User className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/50" />
-                                            <input
-                                                type="text"
-                                                required
-                                                placeholder="Full Name"
-                                                className="w-full pl-12 pr-4 h-14 rounded-2xl border border-border/20 bg-muted/10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-sans"
-                                                value={name}
-                                                onChange={(e) => {
-                                                    setName(e.target.value);
-                                                    if (error) setError(null);
-                                                }}
-                                            />
-                                        </div>
-                                        <div className="relative">
-                                            <Mail className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-muted-foreground/50" />
-                                            <input
-                                                type="email"
-                                                required
-                                                placeholder="Work Email"
-                                                className={cn(
-                                                    "w-full pl-12 pr-4 h-14 rounded-2xl border border-border/20 bg-muted/10 text-sm focus:outline-none focus:ring-2 focus:ring-primary/20 transition-all font-sans",
-                                                    error && "border-red-500/40 bg-red-500/5 ring-red-500/10 focus:ring-red-500/20"
-                                                )}
-                                                value={email}
-                                                onChange={(e) => {
-                                                    setEmail(e.target.value);
-                                                    if (error) setError(null);
-                                                }}
-                                            />
-                                        </div>
-                                        {error && (
-                                            <div className="text-xs text-red-500/80 font-medium text-left px-2 -mt-1 font-sans">
-                                                {error}
-                                            </div>
-                                        )}
-                                        <Button type="submit" size="lg" className="h-14 rounded-2xl font-bold text-base mt-2 font-sans" disabled={submitting}>
-                                            {submitting ? "Unlocking..." : "Continue Reading"}
-                                        </Button>
-                                    </form>
-                                    <div className="text-[10px] uppercase font-bold tracking-widest text-muted-foreground/40 mt-8 font-sans">
-                                        Your data is encrypted and secure.
-                                    </div>
-                                </div>
+                            <p className="text-lg md:text-xl text-foreground/80 leading-[1.8] mb-12 font-spectral">
+                                The highest level of satisfaction and trust in AI came from a user who built and controlled their own parameters, effectively stripping the AI of autonomous strategy and utilizing it purely as a deterministic execution and scraping engine based on their own rules. This successfully bridges the Trust Barrier.
+                            </p>
+
+                            <QuoteBlock
+                                quote="I've actually built my own trading agent... My portfolios are sitting on streamlit. They give me a regular view... my agent directly allocates... the confidence comes from the place that I am guiding the AI rather than the AI is guiding me to make the decisions. And that's the beauty of it."
+                                author="Aarav" role="Product Manager, 26"
+                            />
+                        </InsightSection>
+                    </div>
+
+                    <div className="w-16 h-1 bg-black mx-auto my-16"></div>
+
+                    <div id="level-4" className="scroll-mt-32">
+                        <InsightSection label="Level 4: The Autonomous Manager" title="The Privacy Wall prevents full 'Hands-Off' automation.">
+                            <div className="w-full my-8 border-4 border-black overflow-hidden bg-white shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
+                                <Image
+                                    src={insight4Image}
+                                    alt="Privacy vs Utility Trends"
+                                    className="w-full h-auto object-cover"
+                                    quality={100}
+                                />
                             </div>
-                        </div>
-                    ) : (
-                        <>
-                            {/* Unlocked Content */}
-                            <div id="level-3" className="scroll-mt-32">
-                                <InsightSection label="Level 3: The Rule-Based Assistant" title="The ultimate trust signal is 'Custom Agentic Control'.">
-                                    <div className="w-full my-8 rounded-[2rem] overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
-                                        <Image 
-                                            src={insight3Image} 
-                                            alt="Trust Mapping: Agentic Control vs Generic Prompting" 
-                                            className="w-full h-auto object-cover" 
-                                            quality={100}
-                                        />
-                                    </div>
-                                    <p className="text-lg md:text-xl text-foreground/80 leading-[1.8] mb-12 font-spectral">
-                                        The highest level of satisfaction and trust in AI came from a user who built and controlled their own parameters, effectively stripping the AI of autonomous strategy and utilizing it purely as a deterministic execution and scraping engine based on their own rules. This successfully bridges the Trust Barrier.
-                                    </p>
+                            <p className="text-lg md:text-xl text-foreground/80 leading-[1.8] mb-8 font-spectral">
+                                Even if Level 3 trust is established, moving to Level 4 (full, unmonitored autonomy) is unanimously rejected. The idea of linking broker accounts or sharing transaction history with corporate LLMs triggers severe pushback regarding unauthorized data training and "blowing up the account".
+                            </p>
 
-                                    <QuoteBlock 
-                                        quote="I've actually built my own trading agent... My portfolios are sitting on streamlit. They give me a regular view... my agent directly allocates... the confidence comes from the place that I am guiding the AI rather than the AI is guiding me to make the decisions. And that's the beauty of it." 
-                                        author="Aarav" role="Product Manager, 26" 
-                                    />
-                                </InsightSection>
-                            </div>
-
-                            <div className="w-16 h-px bg-border/20 mx-auto my-16"></div>
-
-                            <div id="level-4" className="scroll-mt-32">
-                                <InsightSection label="Level 4: The Autonomous Manager" title="The Privacy Wall prevents full 'Hands-Off' automation.">
-                                    <div className="w-full my-8 rounded-[2rem] overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
-                                        <Image 
-                                            src={insight4Image} 
-                                            alt="Privacy vs Utility Trends" 
-                                            className="w-full h-auto object-cover" 
-                                            quality={100}
-                                        />
-                                    </div>
-                                    <p className="text-lg md:text-xl text-foreground/80 leading-[1.8] mb-8 font-spectral">
-                                        Even if Level 3 trust is established, moving to Level 4 (full, unmonitored autonomy) is unanimously rejected. The idea of linking broker accounts or sharing transaction history with corporate LLMs triggers severe pushback regarding unauthorized data training and "blowing up the account".
-                                    </p>
-
-                                    <ExpandableQuotes 
-                                        topQuotes={
-                                            <>
-                                                <QuoteBlock quote="I would like encryption key, I would not want claude or any other LLM to have my data or my investment details. Yeah, I mean they should keep my identity my portfolio secret." author="Rohan" role="Product Manager, 27" />
-                                                <QuoteBlock quote="I just need it to not make random trades or blow up my account, but apart from that if there are proper safeguard, like guardrails present, I think it should be fine." author="Manish" role="Consultant, 26" />
-                                            </>
-                                        }
-                                        hiddenQuotes={
-                                            <>
-                                                <QuoteBlock quote="My main initial thing would be, obviously, not using my data. It has to be very personal and private to me... during the case of breach, it should not my data should not be easily readable." author="Gaurav" role="Program Manager, 30" />
-                                                <QuoteBlock quote="Personal identifier information... should be obfuscated. That's all." author="Hari" role="Software Dev, 29" />
-                                                <QuoteBlock quote="I am not comfortable with anyone seeing my portfolio at this moment unless it's a hired mutual fund manager or someone or a CA." author="Chirag" role="Product Manager, 30" />
-                                            </>
-                                        }
-                                    />
-                                </InsightSection>
-                            </div>
-                        </>
-                    )}
+                            <ExpandableQuotes
+                                topQuotes={
+                                    <>
+                                        <QuoteBlock quote="I would like encryption key, I would not want claude or any other LLM to have my data or my investment details. Yeah, I mean they should keep my identity my portfolio secret." author="Rohan" role="Product Manager, 27" />
+                                        <QuoteBlock quote="I just need it to not make random trades or blow up my account, but apart from that if there are proper safeguard, like guardrails present, I think it should be fine." author="Manish" role="Consultant, 26" />
+                                    </>
+                                }
+                                hiddenQuotes={
+                                    <>
+                                        <QuoteBlock quote="My main initial thing would be, obviously, not using my data. It has to be very personal and private to me... during the case of breach, it should not my data should not be easily readable." author="Gaurav" role="Program Manager, 30" />
+                                        <QuoteBlock quote="Personal identifier information... should be obfuscated. That's all." author="Hari" role="Software Dev, 29" />
+                                        <QuoteBlock quote="I am not comfortable with anyone seeing my portfolio at this moment unless it's a hired mutual fund manager or someone or a CA." author="Chirag" role="Product Manager, 30" />
+                                    </>
+                                }
+                            />
+                        </InsightSection>
+                    </div>
                 </section>
 
                 {isUnlocked && (
@@ -627,8 +493,8 @@ export default function AIInvestingLevelBasedReportPage() {
                             </p>
 
                             <div className="grid gap-8">
-                                <div className="p-8 rounded-[2rem] bg-muted/40 relative overflow-hidden group transition-colors flex flex-col md:flex-row gap-8 items-start">
-                                    <div className="flex-shrink-0 p-4 rounded-xl bg-primary/10 text-primary">
+                                <div className="p-8  bg-muted/40 relative overflow-hidden group transition-colors flex flex-col md:flex-row gap-8 items-start">
+                                    <div className="flex-shrink-0 p-4  bg-primary/10 text-primary">
                                         <Search className="w-8 h-8" />
                                     </div>
                                     <div>
@@ -643,8 +509,8 @@ export default function AIInvestingLevelBasedReportPage() {
                                     </div>
                                 </div>
 
-                                <div className="p-8 rounded-[2rem] bg-muted/40 relative overflow-hidden group transition-colors flex flex-col md:flex-row gap-8 items-start">
-                                    <div className="flex-shrink-0 p-4 rounded-xl bg-primary/10 text-primary">
+                                <div className="p-8  bg-muted/40 relative overflow-hidden group transition-colors flex flex-col md:flex-row gap-8 items-start">
+                                    <div className="flex-shrink-0 p-4  bg-primary/10 text-primary">
                                         <FileText className="w-8 h-8" />
                                     </div>
                                     <div>
@@ -659,8 +525,8 @@ export default function AIInvestingLevelBasedReportPage() {
                                     </div>
                                 </div>
 
-                                <div className="p-8 rounded-[2rem] bg-muted/40 relative overflow-hidden group transition-colors flex flex-col md:flex-row gap-8 items-start">
-                                    <div className="flex-shrink-0 p-4 rounded-xl bg-primary/10 text-primary">
+                                <div className="p-8  bg-muted/40 relative overflow-hidden group transition-colors flex flex-col md:flex-row gap-8 items-start">
+                                    <div className="flex-shrink-0 p-4  bg-primary/10 text-primary">
                                         <Zap className="w-8 h-8" />
                                     </div>
                                     <div>
@@ -675,8 +541,8 @@ export default function AIInvestingLevelBasedReportPage() {
                                     </div>
                                 </div>
 
-                                <div className="p-8 rounded-[2rem] bg-muted/40 relative overflow-hidden group transition-colors flex flex-col md:flex-row gap-8 items-start">
-                                    <div className="flex-shrink-0 p-4 rounded-xl bg-red-500/10 text-red-500">
+                                <div className="p-8  bg-muted/40 relative overflow-hidden group transition-colors flex flex-col md:flex-row gap-8 items-start">
+                                    <div className="flex-shrink-0 p-4  bg-red-500/10 text-red-500">
                                         <ShieldCheck className="w-8 h-8" />
                                     </div>
                                     <div>
@@ -698,7 +564,7 @@ export default function AIInvestingLevelBasedReportPage() {
                         <section id="methodology" className="mb-20">
                             <h2 className="text-3xl font-bold tracking-tight mb-8 font-sans">Methodology & Research Context</h2>
                             
-                            <div className="w-full mb-12 rounded-[2rem] overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
+                            <div className="w-full mb-12  overflow-hidden bg-muted/10 shadow-2xl shadow-primary/5">
                                 <Image 
                                     src={methodologyImage} 
                                     alt="Research Methodology Overview" 
@@ -708,11 +574,11 @@ export default function AIInvestingLevelBasedReportPage() {
                             </div>
 
                             <div className="grid sm:grid-cols-2 gap-6 mb-16 font-sans">
-                                <div className="p-6 rounded-3xl bg-muted/40 font-spectral">
+                                <div className="p-6  bg-muted/40 font-spectral">
                                     <div className="text-[10px] font-black font-sans uppercase tracking-widest text-muted-foreground/60 mb-2">Method</div>
                                     <div className="text-lg font-medium">In-depth qualitative interviews (IDIs)</div>
                                 </div>
-                                <div className="p-6 rounded-3xl bg-muted/40 font-spectral">
+                                <div className="p-6  bg-muted/40 font-spectral">
                                     <div className="text-[10px] font-black font-sans uppercase tracking-widest text-muted-foreground/60 mb-2">Sample Size</div>
                                     <div className="text-lg font-medium">19 scheduled <span className="text-muted-foreground/60 font-light font-spectral">(11 substantive)</span></div>
                                 </div>
@@ -721,45 +587,45 @@ export default function AIInvestingLevelBasedReportPage() {
                             <h3 className="text-xl font-bold tracking-tight mb-8 font-sans">Participant Profile Summary</h3>
 
                             <div className="grid sm:grid-cols-2 gap-6 mb-16 font-sans">
-                                <div className="p-6 rounded-3xl bg-muted/40 transition-all hover:bg-muted/60 group">
+                                <div className="p-6  bg-muted/40 transition-all hover:bg-muted/60 group">
                                     <div className="flex items-center gap-3 mb-3">
-                                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                                        <div className="p-2  bg-primary/10 text-primary">
                                             <Clock className="w-4 h-4" />
                                         </div>
                                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 group-hover:text-primary transition-colors">Experience</span>
                                     </div>
                                     <p className="text-base text-foreground leading-relaxed font-spectral">Ranges from beginners (1-2 years) to experienced investors (7-10 years).</p>
                                 </div>
-                                <div className="p-6 rounded-3xl bg-muted/40 transition-all hover:bg-muted/60 group">
+                                <div className="p-6  bg-muted/40 transition-all hover:bg-muted/60 group">
                                     <div className="flex items-center gap-3 mb-3">
-                                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                                        <div className="p-2  bg-primary/10 text-primary">
                                             <Target className="w-4 h-4" />
                                         </div>
                                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 group-hover:text-primary transition-colors">Primary Goals</span>
                                     </div>
                                     <p className="text-base text-foreground leading-relaxed font-spectral">Long-term wealth creation, beating inflation, and retirement security.</p>
                                 </div>
-                                <div className="p-6 rounded-3xl bg-muted/40 transition-all hover:bg-muted/60 group">
+                                <div className="p-6  bg-muted/40 transition-all hover:bg-muted/60 group">
                                     <div className="flex items-center gap-3 mb-3">
-                                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                                        <div className="p-2  bg-primary/10 text-primary">
                                             <Zap className="w-4 h-4" />
                                         </div>
                                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 group-hover:text-primary transition-colors">Current Workflow</span>
                                     </div>
                                     <p className="text-base text-foreground leading-relaxed font-spectral">Heavy reliance on mobile platforms like Zerodha and Groww for tracking.</p>
                                 </div>
-                                <div className="p-6 rounded-3xl bg-muted/40 transition-all hover:bg-muted/60 group">
+                                <div className="p-6  bg-muted/40 transition-all hover:bg-muted/60 group">
                                     <div className="flex items-center gap-3 mb-3">
-                                        <div className="p-2 rounded-xl bg-primary/10 text-primary">
+                                        <div className="p-2  bg-primary/10 text-primary">
                                             <IndianRupee className="w-4 h-4" />
                                         </div>
                                         <span className="text-[10px] font-black uppercase tracking-widest text-muted-foreground/40 group-hover:text-primary transition-colors">Net Worth</span>
                                     </div>
                                     <p className="text-base text-foreground leading-relaxed font-spectral">Concentrated between ₹50 Lakhs - ₹2 Crores net worth per participant.</p>
                                 </div>
-                                <div className="p-6 rounded-3xl bg-primary/10 transition-all hover:bg-primary/20 group sm:col-span-2">
+                                <div className="p-6  bg-primary/10 transition-all hover:bg-primary/20 group sm:col-span-2">
                                     <div className="flex items-center gap-3 mb-3">
-                                        <div className="p-2 rounded-xl bg-primary/20 text-primary font-bold">
+                                        <div className="p-2  bg-primary/20 text-primary font-bold">
                                             <Cpu className="w-4 h-4" />
                                         </div>
                                         <span className="text-[10px] font-black uppercase tracking-widest text-primary/60 group-hover:text-primary transition-colors">AI Toolsets</span>
@@ -795,8 +661,8 @@ export default function AIInvestingLevelBasedReportPage() {
 
                             <h3 className="text-xl font-bold tracking-tight mb-8 font-sans">Research Efficiency Metrics</h3>
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16 font-sans">
-                                <div className="p-6 md:p-8 rounded-3xl bg-primary/[0.03] flex items-center gap-6">
-                                    <div className="w-14 h-14 shrink-0 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+                                <div className="p-6 md:p-8  bg-primary/[0.03] flex items-center gap-6">
+                                    <div className="w-14 h-14 shrink-0  bg-primary/10 flex items-center justify-center text-primary">
                                         <Zap className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -805,8 +671,8 @@ export default function AIInvestingLevelBasedReportPage() {
                                         <p className="text-sm text-muted-foreground leading-relaxed font-spectral">Includes speech-to-speech APIs, LLM request costs, etc.</p>
                                     </div>
                                 </div>
-                                <div className="p-6 md:p-8 rounded-3xl bg-primary/[0.03] flex items-center gap-6">
-                                    <div className="w-14 h-14 shrink-0 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+                                <div className="p-6 md:p-8  bg-primary/[0.03] flex items-center gap-6">
+                                    <div className="w-14 h-14 shrink-0  bg-primary/10 flex items-center justify-center text-primary">
                                         <User className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -815,8 +681,8 @@ export default function AIInvestingLevelBasedReportPage() {
                                         <p className="text-sm text-muted-foreground leading-relaxed font-spectral">Time strictly used for initial project setup and final review.</p>
                                     </div>
                                 </div>
-                                <div className="p-6 md:p-8 rounded-3xl bg-primary/[0.03] flex items-center gap-6">
-                                    <div className="w-14 h-14 shrink-0 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+                                <div className="p-6 md:p-8  bg-primary/[0.03] flex items-center gap-6">
+                                    <div className="w-14 h-14 shrink-0  bg-primary/10 flex items-center justify-center text-primary">
                                         <Clock className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -825,8 +691,8 @@ export default function AIInvestingLevelBasedReportPage() {
                                         <p className="text-sm text-muted-foreground leading-relaxed font-spectral">Average duration of the interviews taken by the agent.</p>
                                     </div>
                                 </div>
-                                <div className="p-6 md:p-8 rounded-3xl bg-primary/[0.03] flex items-center gap-6">
-                                    <div className="w-14 h-14 shrink-0 rounded-2xl bg-primary/10 flex items-center justify-center text-primary">
+                                <div className="p-6 md:p-8  bg-primary/[0.03] flex items-center gap-6">
+                                    <div className="w-14 h-14 shrink-0  bg-primary/10 flex items-center justify-center text-primary">
                                         <Cpu className="w-6 h-6" />
                                     </div>
                                     <div>
@@ -863,7 +729,7 @@ export default function AIInvestingLevelBasedReportPage() {
                     </div>
 
                     {/* Action Group */}
-                    <Button asChild size="lg" variant="secondary" className="h-14 px-10 rounded-2xl gap-3 text-base font-bold transition-all bg-background border border-border/10 hover:bg-muted/10">
+                    <Button asChild size="lg" variant="secondary" className="h-14 px-10  gap-3 text-base font-bold transition-all bg-background border border-border/10 hover:bg-muted/10">
                         <Link href="/">
                             <Home className="w-5 h-5 text-primary" />
                             Go to Home

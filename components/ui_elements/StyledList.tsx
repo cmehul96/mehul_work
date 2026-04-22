@@ -35,7 +35,7 @@ const StyledList: React.FC<StyledListProps> = ({ items, theme, className, itemCl
       {items.map((item, index) => (
         <li key={index} className={`flex items-start ${itemClassName || ''}`}>
           <span 
-            className="flex-shrink-0 w-2 h-2 rounded-full mt-[0.55em] md:mt-[0.6em] mr-3 md:mr-3.5" 
+            className="flex-shrink-0 w-2 h-2  mt-[0.55em] md:mt-[0.6em] mr-3 md:mr-3.5"
             style={{ backgroundColor: theme.primary }} // Bullet point color uses theme.primary
           ></span>
           <div className="flex-1 text-sm md:text-base" style={{ color: textColorForItem }}>
