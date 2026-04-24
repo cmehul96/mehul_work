@@ -28,7 +28,7 @@ export function ResearchFoundationsShowcase() {
             label: "Step 02",
             description: "Interview agent conducts parallel interviews, identifying unmet needs with deep probing.",
             icon: Users,
-            color: "purple",
+            color: "teal",
             duration: 9000,
             component: ParallelSessionsCard
         },
@@ -37,7 +37,7 @@ export function ResearchFoundationsShowcase() {
             label: "Step 03",
             description: "Agent autonomously synthesizes research streams into expert-level reports and tactical, executive-ready roadmaps.",
             icon: ScrollText,
-            color: "indigo",
+            color: "blue",
             duration: 8000,
             component: AffinityAnalysisCard
         }

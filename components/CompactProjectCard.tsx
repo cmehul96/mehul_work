@@ -6,6 +6,16 @@ import { getThemeByProjectId, getThemeByClientId, defaultLightTheme, defaultDark
 import { ArrowRightIcon } from '../constants';
 import { ForesightMascot } from './ui/foresight-mascot';
 
+import UserInterviewIllustration from './illustrations/UserInterview';
+import FieldResearchIllustration from './illustrations/FieldResearch';
+import AffinityMappingIllustration from './illustrations/AffinityMapping';
+import PrototypingIllustration from './illustrations/Prototyping';
+import MetricsIllustration from './illustrations/Metrics';
+import PersonaIllustration from './illustrations/Persona';
+import SurveyIllustration from './illustrations/Survey';
+import DataAnalysisIllustration from './illustrations/DataAnalysis';
+import UserJourneyIllustration from './illustrations/UserJourney';
+
 interface CompactProjectCardProps {
   project: PortfolioProject;
   onProjectSelect: (project: PortfolioProject) => void;
@@ -43,12 +53,14 @@ const CompactProjectCard: React.FC<CompactProjectCardProps> = ({ project, onProj
             />
           </div>
         ) : (
-          <img
-            src={project.imageUrl}
-            alt={`Visual for ${project.title}`}
-            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-transform duration-300 ease-in-out group-hover:scale-105"
-            loading="lazy"
-          />
+          <div className="w-full h-full flex items-center justify-center bg-white p-6 opacity-40 grayscale group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-300 group-hover:scale-110">
+            {project.id === 'project-indihood-saas-ux' && <FieldResearchIllustration primaryColor={projectSpecificTheme.primary} />}
+            {project.id === 'project-flipkart-credit-card' && <MetricsIllustration primaryColor={projectSpecificTheme.primary} />}
+            {project.id === 'project-uber-pool-diary-study' && <UserJourneyIllustration />}
+            {project.id === 'project-swiggy-hf-users' && <DataAnalysisIllustration />}
+            {project.id === 'project-google-search-genz' && <UserInterviewIllustration />}
+            {project.id === 'project-ai-investing-report' && <AffinityMappingIllustration primaryColor={projectSpecificTheme.primary} />}
+          </div>
         )}
       </div>
       <div className="flex-grow flex flex-col p-4 md:p-5 bg-white">

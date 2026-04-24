@@ -7,6 +7,14 @@ import DetailItemCard from '../ui_elements/DetailItemCard';
 import { CopilotQueryInfographic } from '../infographics/CopilotQueryInfographic';
 import { StrategistHallucinationInfographic } from '../infographics/StrategistHallucinationInfographic';
 import { SocialProofInfographic } from '../infographics/SocialProofInfographic';
+import UserInterviewIllustration from '../illustrations/UserInterview';
+import FieldResearchIllustration from '../illustrations/FieldResearch';
+import AffinityMappingIllustration from '../illustrations/AffinityMapping';
+import PrototypingIllustration from '../illustrations/Prototyping';
+import MetricsIllustration from '../illustrations/Metrics';
+import PersonaIllustration from '../illustrations/Persona';
+import SurveyIllustration from '../illustrations/Survey';
+import DataAnalysisIllustration from '../illustrations/DataAnalysis';
 import { ForesightMascot } from '../ui/foresight-mascot';
 import { 
     Search, ShieldCheck, Zap, Shield, AlertTriangle, Sparkles, ChevronDown, ChevronUp, Clock, Target, IndianRupee, Cpu, Users
@@ -74,122 +82,8 @@ function InsightSection({ label, title, children, theme }: { label: string, titl
 function TrustBarrierInfographic({ theme }: { theme: ProjectThemeColors }) {
     return (
         <div className={cn("w-full my-24 md:my-32 relative overflow-hidden border-black p-8 md:p-16 bg-[#F8F9FA] border-4")} style={{ boxShadow: theme.pixelShadowMd }}>
-            
-            <div className="w-full max-w-5xl mx-auto flex flex-col items-center justify-center perspective-[2000px] py-10">
-
-                {/* ROW 1: L4 (Top plate) */}
-                <div className="grid grid-cols-[1fr_96px_1fr] md:grid-cols-[1fr_224px_1fr] w-full items-center relative z-50">
-                    <div className="w-full flex justify-end pr-6 md:pr-20 text-right opacity-60 hover:opacity-100 transition-opacity min-w-0">
-                        <div className="relative w-full max-w-[140px] md:max-w-none ml-auto">
-                            <span className="text-[7.5px] md:text-xs font-black uppercase tracking-widest mb-1 block truncate md:whitespace-normal" style={{ color: 'black' }}>L4: The Manager</span>
-                            <h4 className="font-black text-[11px] md:text-2xl line-through decoration-4 mb-0" style={{ color: 'black' }}>Black-box Autonomy</h4>
-                            <p className="text-[10px] md:text-sm leading-relaxed ml-auto hidden md:block mt-3 font-bold" style={{ color: 'black' }}>Universally rejected due to uncontrollable privacy fears.</p>
-                        </div>
-                    </div>
-                    
-                    <div className="w-24 h-24 md:w-56 md:h-56 relative z-50 flex justify-center items-center shrink-0">
-                        <div 
-                            className="w-full h-full border-4 border-black flex items-center justify-center relative bg-slate-300"
-                            style={{ 
-                                transform: "rotateX(60deg) rotateZ(-45deg)",
-                                boxShadow: '8px 8px 0px 0px rgba(0,0,0,1)'
-                            }}
-                        >
-                            <span className="text-2xl md:text-5xl font-black rotate-[45deg] -skew-x-[15deg] opacity-30" style={{ color: 'black' }}>L4</span>
-                        </div>
-                    </div>
-                    <div className="w-full min-w-0"></div>
-                </div>
-
-                {/* ROW 2: L3 */}
-                <div className="grid grid-cols-[1fr_96px_1fr] md:grid-cols-[1fr_224px_1fr] w-full items-center relative z-40 -mt-[45px] md:-mt-[110px]">
-                    <div className="w-full min-w-0"></div>
-                    <div className="w-24 h-24 md:w-56 md:h-56 relative z-40 flex justify-center items-center shrink-0">
-                        <div 
-                            className="w-full h-full border-4 border-black flex items-center justify-center relative"
-                            style={{ 
-                                backgroundColor: theme.primary,
-                                transform: "rotateX(60deg) rotateZ(-45deg)",
-                                boxShadow: '8px 8px 0px 0px rgba(0,0,0,1)'
-                            }}
-                        >
-                            <span className="text-2xl md:text-5xl font-black rotate-[45deg] -skew-x-[15deg] text-white">L3</span>
-                        </div>
-                    </div>
-                    <div className="w-full flex justify-start pl-6 md:pl-20 text-left min-w-0">
-                        <div className="relative w-full max-w-[140px] md:max-w-none mr-auto">
-                            <span className="text-[7.5px] md:text-xs font-black uppercase tracking-widest mb-1 block truncate md:whitespace-normal" style={{ color: theme.primary }}>L3: The Rule-Based Assistant</span>
-                            <h4 className="font-black text-[11px] md:text-2xl mb-0" style={{ color: 'black' }}>Custom Guardrails</h4>
-                            <p className="text-[10px] md:text-sm leading-relaxed mr-auto hidden md:block mt-3 font-bold" style={{ color: 'black' }}>Deterministic programmatic actions. The safest desired state.</p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* ROW 3: Barrier */}
-                <div className="grid grid-cols-[1fr_96px_1fr] md:grid-cols-[1fr_224px_1fr] w-full items-center relative z-30 -mt-[45px] md:-mt-[110px]">
-                    <div className="w-full flex justify-end pr-6 md:pr-20 text-right min-w-0">
-                        <div className="relative w-full max-w-[140px] md:max-w-none ml-auto flex flex-col items-end">
-                            <span className="text-[7.5px] md:text-[10px] font-black text-white bg-black border-4 border-black px-4 py-2 flex items-center gap-2 whitespace-nowrap shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-                                <AlertTriangle className="w-2.5 h-2.5 md:w-4 md:h-4 text-yellow-400"/>
-                                <span>THE TRUST BARRIER</span>
-                            </span>
-                        </div>
-                    </div>
-                    <div className="w-24 h-24 md:w-56 md:h-56 relative z-30 flex justify-center items-center shrink-0">
-                        <div 
-                            className="w-full h-full border-4 border-dashed border-black animate-pulse relative"
-                            style={{ transform: "rotateX(60deg) rotateZ(-45deg)" }}
-                        ></div>
-                    </div>
-                    <div className="w-full min-w-0"></div>
-                </div>
-
-                {/* ROW 4: L2 */}
-                <div className="grid grid-cols-[1fr_96px_1fr] md:grid-cols-[1fr_224px_1fr] w-full items-center relative z-20 -mt-[45px] md:-mt-[110px]">
-                    <div className="w-full min-w-0"></div>
-                    <div className="w-24 h-24 md:w-56 md:h-56 relative z-20 flex justify-center items-center shrink-0">
-                        <div 
-                            className="w-full h-full border-4 border-black flex items-center justify-center relative"
-                            style={{ 
-                                backgroundColor: theme.secondary,
-                                transform: "rotateX(60deg) rotateZ(-45deg)",
-                                boxShadow: '8px 8px 0px 0px rgba(0,0,0,1)'
-                            }}
-                        >
-                            <span className="text-2xl md:text-5xl font-black rotate-[45deg] -skew-x-[15deg] text-white">L2</span>
-                        </div>
-                    </div>
-                    <div className="w-full flex justify-start pl-6 md:pl-20 text-left min-w-0">
-                        <div className="relative w-full max-w-[140px] md:max-w-none mr-auto">
-                            <span className="text-[7.5px] md:text-xs font-black uppercase tracking-widest mb-1 block truncate md:whitespace-normal" style={{ color: 'black' }}>L2: The Strategist</span>
-                            <h4 className="font-black text-[11px] md:text-2xl mb-0" style={{ color: 'black' }}>Strategy Verification</h4>
-                            <p className="text-[10px] md:text-sm leading-relaxed mr-auto hidden md:block mt-3 font-bold" style={{ color: 'black' }}>Market evaluations trigger extreme "Accuracy Fears".</p>
-                        </div>
-                    </div>
-                </div>
-
-                {/* ROW 5: L1 */}
-                <div className="grid grid-cols-[1fr_96px_1fr] md:grid-cols-[1fr_224px_1fr] w-full items-center relative z-10 -mt-[45px] md:-mt-[110px]">
-                    <div className="w-full flex justify-end pr-6 md:pr-20 text-right min-w-0">
-                        <div className="relative w-full max-w-[140px] md:max-w-none ml-auto">
-                            <span className="text-[7.5px] md:text-xs font-black uppercase tracking-widest mb-1 block truncate md:whitespace-normal" style={{ color: 'black' }}>L1: The Copilot</span>
-                            <h4 className="font-black text-[11px] md:text-2xl mb-0" style={{ color: 'black' }}>Research & Synthesis</h4>
-                            <p className="text-[10px] md:text-sm leading-relaxed ml-auto hidden md:block mt-3 font-bold" style={{ color: 'black' }}>Aggressive usage for knowledge retrieval. Zero decision autonomy.</p>
-                        </div>
-                    </div>
-                    <div className="w-24 h-24 md:w-56 md:h-56 relative z-10 flex justify-center items-center shrink-0">
-                        <div 
-                            className="w-full h-full border-4 border-black flex items-center justify-center relative bg-white"
-                            style={{ 
-                                transform: "rotateX(60deg) rotateZ(-45deg)",
-                                boxShadow: '8px 8px 0px 0px rgba(0,0,0,1)'
-                            }}
-                        >
-                            <span className="text-2xl md:text-5xl font-black rotate-[45deg] -skew-x-[15deg]" style={{ color: 'black' }}>L1</span>
-                        </div>
-                    </div>
-                    <div className="w-full min-w-0"></div>
-                </div>
+            <div className="w-full aspect-[21/9] flex items-center justify-center">
+                <AffinityMappingIllustration primaryColor={theme.primary} secondaryColor={theme.secondary} className="w-1/2 h-full" />
             </div>
         </div>
     );
@@ -223,12 +117,12 @@ const AIInvestingProjectDetail: React.FC<AIInvestingProjectDetailProps> = ({ pro
              Case Study Powered by Foresite
         </div>
         
-        <h1 className="text-5xl md:text-7xl lg:text-9xl font-black tracking-tighter mb-10 leading-[0.85]" style={{ color: 'black' }}>
-            AI & THE INVESTED <br/> <span style={{ color: theme.primary }}>TRUST BARRIER</span>
+        <h1 className="text-5xl md:text-7xl lg:text-9xl font-black tracking-tighter mb-10 leading-[0.85] uppercase" style={{ color: 'black' }}>
+            AI & THE <br/> <span style={{ color: theme.primary }}>TRUST BARRIER</span>
         </h1>
         
-        <Paragraph theme={pageContextTheme} variant="secondary" className="text-xl md:text-3xl font-black tracking-tight max-w-4xl mx-auto leading-tight">
-            Analyzing why mass affluent investors hesitate to let AI manage their wealth.
+        <Paragraph theme={pageContextTheme} variant="secondary" className="text-xl md:text-3xl font-black tracking-tight max-w-4xl mx-auto leading-tight uppercase">
+            Quantifying the delegation gap in autonomous wealth management.
         </Paragraph>
 
         <div className="flex flex-wrap justify-center gap-4 mt-16">
@@ -255,13 +149,13 @@ const AIInvestingProjectDetail: React.FC<AIInvestingProjectDetailProps> = ({ pro
 
       {/* Executive Summary */}
       <section id="summary" className="mb-20 max-w-5xl mx-auto">
-        <SectionHeading theme={pageContextTheme}>Executive Summary</SectionHeading>
+        <SectionHeading theme={pageContextTheme}>Executive Synthesis</SectionHeading>
         <div className="grid lg:grid-cols-2 gap-12 mt-10">
-            <Paragraph theme={pageContextTheme} variant="primary" className="text-2xl font-serif italic leading-relaxed">
-                "We propose shifting product design away from black-box autonomy toward transparent tools that give users clear control."
+            <Paragraph theme={pageContextTheme} variant="primary" className="text-2xl font-black leading-tight uppercase">
+                "Delegation is not a function of accuracy, but a function of parametric control."
             </Paragraph>
-            <Paragraph theme={pageContextTheme} variant="secondary" className="text-lg leading-relaxed">
-                While individual investors are enthusiastic early adopters of AI for knowledge gathering, they harbor a profound trust barrier preventing AI from graduating to an autonomous wealth advisor. This research uncovers the architectual shift needed for the next generation of Fintech.
+            <Paragraph theme={pageContextTheme} variant="secondary" className="text-lg leading-relaxed font-bold">
+                While mass affluent investors utilize LLMs for high-velocity knowledge synthesis, a profound 'Delegation Gap' exists. This study identifies that trust is not earned through model performance alone, but through the transparency of the decision-making architecture.
             </Paragraph>
         </div>
       </section>

@@ -29,7 +29,7 @@ export function UsabilityTestingShowcase() {
             label: "Step 02",
             description: "Interview Agent acts like a staff researcher with real-time intelligence of what's happening.",
             icon: MessageSquareMore,
-            color: "purple",
+            color: "teal",
             duration: 14000,
             component: UsabilityInterviewIllustration
         },
@@ -38,7 +38,7 @@ export function UsabilityTestingShowcase() {
             label: "Step 03",
             description: "Comprehensive reporting with both qualitative and quantitative insights, stats, and design-level recommendations.",
             icon: ClipboardCheck,
-            color: "indigo",
+            color: "blue",
             duration: 8000,
             component: UsabilityReportIllustration
         }

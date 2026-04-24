@@ -7,6 +7,8 @@ import StyledList from '../ui_elements/StyledList';
 import UserInterviewIllustration from '../illustrations/UserInterview';
 import DataAnalysisIllustration from '../illustrations/DataAnalysis';
 import UserJourneyIllustration from '../illustrations/UserJourney';
+import MetricsIllustration from '../illustrations/Metrics';
+import FieldResearchIllustration from '../illustrations/FieldResearch';
 
 interface DefaultProjectLayoutProps {
   project: PortfolioProject;
@@ -38,14 +40,11 @@ const DefaultProjectLayout: React.FC<DefaultProjectLayoutProps> = ({ project, th
           </h1>
         </div>
 
-        <div className="relative w-full aspect-[21/9] border-8 border-black overflow-hidden group" style={{ boxShadow: '16px 16px 0px 0px rgba(0,0,0,1)' }}>
-          <img
-            src={project.imageUrl}
-            alt={project.title}
-            className="w-full h-full object-cover grayscale transition-all duration-700 group-hover:grayscale-0 group-hover:scale-105"
-            loading="lazy"
-          />
-          <div className="absolute inset-0 bg-black/10" />
+        <div className="relative w-full aspect-[21/9] border-8 border-black overflow-hidden group bg-white flex items-center justify-center p-12" style={{ boxShadow: '16px 16px 0px 0px rgba(0,0,0,1)' }}>
+          <div className="w-full h-full grayscale group-hover:grayscale-0 transition-all duration-700 group-hover:scale-110">
+             <MetricsIllustration primaryColor={theme.primary} secondaryColor={theme.secondary} />
+          </div>
+          <div className="absolute inset-0 bg-black/5" />
         </div>
       </header>
 

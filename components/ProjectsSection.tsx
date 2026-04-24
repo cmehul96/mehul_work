@@ -1,80 +1,94 @@
 import React from 'react';
 import { PortfolioProject, ThemeMode } from '../types';
 import Section from './Section';
-import { ProjectThemeColors, getThemeByProjectId, getThemeByClientId, defaultLightTheme, defaultDarkTheme } from '../theme';
+import { ProjectThemeColors, getThemeByProjectId } from '../theme';
 import { ArrowRightIcon } from '../constants';
-import { ForesightMascot } from './ui/foresight-mascot';
+import StyledCard from './PixelCard';
+
+// New Pixel Art Illustrations
+import IndihoodMap from './illustrations/IndihoodMap';
+import UberPoolIllustration from './illustrations/UberPoolIllustration';
+import SwiggyAnalytics from './illustrations/SwiggyAnalytics';
+import FlipkartPayments from './illustrations/FlipkartPayments';
+import InvestingInsights from './illustrations/InvestingInsights';
+import HeroIllustration from './illustrations/HeroIllustration';
 
 interface ProjectCardProps {
   project: PortfolioProject;
   onProjectSelect: (project: PortfolioProject) => void;
-  themeMode: ThemeMode; // Added themeMode
+  themeMode: ThemeMode;
+  span: 'featured' | 'tall' | 'wide' | 'regular';
 }
 
-import StyledCard from './PixelCard';
-
-export const ProjectCardComponent: React.FC<ProjectCardProps & { isFeatured?: boolean }> = ({ project, onProjectSelect, themeMode, isFeatured }) => {
-  const isForesite = project.id === 'project-foresite-command-center';
+const ProjectCardComponent: React.FC<ProjectCardProps> = ({ project, onProjectSelect, themeMode, span }) => {
   const projectTheme = getThemeByProjectId(project.id, themeMode);
+
+  const spanClasses = {
+    featured: 'md:col-span-2 md:row-span-2 min-h-[500px]',
+    tall: 'md:row-span-2 min-h-[500px]',
+    wide: 'md:col-span-2 min-h-[300px]',
+    regular: 'col-span-1 min-h-[300px]'
+  };
+
+  const renderIllustration = () => {
+    const props = { primaryColor: projectTheme.primary, className: "w-full h-full object-contain p-8" };
+    if (project.id.includes('foresite-command-center')) return <HeroIllustration {...props} />;
+    if (project.id.includes('ai-investing')) return <InvestingInsights {...props} />;
+    if (project.id.includes('indihood')) return <IndihoodMap {...props} />;
+    if (project.id.includes('swiggy')) return <SwiggyAnalytics {...props} />;
+    if (project.id.includes('uber')) return <UberPoolIllustration {...props} />;
+    if (project.id.includes('flipkart')) return <FlipkartPayments {...props} />;
+    return <HeroIllustration {...props} />;
+  };
 
   return (
     <StyledCard
         theme={projectTheme}
-        elevation={isFeatured ? "xl" : "lg"}
-        className={`group relative overflow-hidden cursor-pointer ${isFeatured ? 'md:col-span-2 md:row-span-2' : 'col-span-1'}`}
+        elevation={span === 'featured' ? "xl" : "lg"}
+        className={`group relative overflow-hidden cursor-pointer ${spanClasses[span]}`}
         onClick={() => onProjectSelect(project)}
     >
-      <div className={`${isFeatured ? 'h-[400px] md:h-[500px]' : 'h-64'} w-full overflow-hidden relative flex items-center justify-center bg-black/5`}>
-        {isForesite ? (
-          <div className="w-full h-full flex items-center justify-center bg-black">
-            <ForesightMascot 
-              isVisible={true} 
-              isThinking={true}
-              size="lg"
-              brandColor="#4285F4"
-              className="scale-[2] transition-transform duration-700 group-hover:scale-[2.2]"
-            />
-          </div>
-        ) : (
-          <img
-            src={project.imageUrl}
-            alt={project.title}
-            className="w-full h-full object-cover grayscale group-hover:grayscale-0 transition-transform duration-700 ease-out group-hover:scale-110"
-            loading="lazy"
-          />
-        )}
-        <div className="absolute inset-0 bg-black/40 transition-opacity duration-500 group-hover:opacity-20" />
+      <div className="w-full h-full flex flex-col">
+        {/* Illustration Area */}
+        <div className="flex-grow bg-white border-b-4 border-black relative overflow-hidden flex items-center justify-center">
+           <div className="w-full h-full transition-transform duration-700 group-hover:scale-105">
+              {renderIllustration()}
+           </div>
+           <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
+        </div>
         
-        <div className="absolute inset-0 p-8 flex flex-col justify-end bg-gradient-to-t from-black via-transparent to-transparent">
+        {/* Content Area */}
+        <div className="p-6 md:p-8 bg-white">
           <div className="flex flex-wrap gap-2 mb-4">
-            {project.tags.slice(0, 3).map((tag, index) => (
+            {project.tags.slice(0, 2).map((tag, index) => (
               <span
                 key={index}
-                className="px-3 py-1 text-[10px] font-black uppercase tracking-widest border-2 border-white bg-black text-white"
+                className="px-2 py-1 text-[10px] font-black uppercase tracking-widest border-2 border-black"
+                style={{ backgroundColor: projectTheme.primaryContainer, color: projectTheme.onPrimaryContainer }}
               >
                 {tag}
               </span>
             ))}
           </div>
           
-          <h3 className="text-2xl md:text-3xl lg:text-4xl font-black text-white leading-tight mb-2 tracking-tighter uppercase">
-            {project.id === 'project-foresite-command-center' ? 'Foresite' : project.title.split('–')[0]}
+          <h3 className="text-xl md:text-2xl font-black text-black leading-tight mb-2 tracking-tighter uppercase">
+            {project.title.split(':')[0]}
           </h3>
           
-          <p className="text-white/90 text-sm md:text-base line-clamp-2 max-w-lg mb-4 font-bold">
+          <p className="text-black/70 text-sm line-clamp-2 mb-6 font-bold">
             {project.shortDescription}
           </p>
 
-          <div className="flex items-center justify-between mt-2">
-            <span className="text-white/70 text-[10px] font-black uppercase tracking-widest bg-black px-2 py-1 border border-white/20">
-              {project.client} &bull; {project.year}
+          <div className="flex items-center justify-between">
+            <span className="text-black/50 text-[10px] font-black uppercase tracking-widest">
+              {project.client}
             </span>
             <div 
-              className="text-white px-6 py-3 text-xs font-black uppercase tracking-widest border-2 border-black flex items-center gap-2"
-              style={{ backgroundColor: projectTheme.primary }}
+              className="px-4 py-2 text-[10px] font-black uppercase tracking-widest border-4 border-black flex items-center gap-2 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] transition-transform group-hover:-translate-x-1 group-hover:-translate-y-1"
+              style={{ backgroundColor: projectTheme.primary, color: 'white' }}
             >
-              Explore Case
-              <ArrowRightIcon className="h-4 w-4" />
+              Case Study
+              <ArrowRightIcon className="h-3 w-3" />
             </div>
           </div>
         </div>
@@ -91,24 +105,34 @@ interface ProjectsSectionProps {
 }
 
 const ProjectsSection: React.FC<ProjectsSectionProps> = ({ projects, onProjectSelect, theme, themeMode }) => {
+  // Balanced 3-column bento layout
+  const spans: ('featured' | 'tall' | 'wide' | 'regular')[] = [
+    'featured', // Foresite
+    'tall',     // AI Investing
+    'regular',  // Indihood
+    'regular',  // Swiggy
+    'wide',     // Uber
+    'regular',  // Flipkart
+  ];
+
   return (
     <Section
       id="projects"
-      title="Selected Works"
+      title="Strategic Research Case Studies"
       className="!py-24 md:!py-40"
       containerClassName="max-w-[1400px]"
-      titleClassName="!text-5xl md:!text-7xl !font-black !tracking-tighter !mb-20 !text-center"
+      titleClassName="!text-5xl md:!text-7xl !font-black !tracking-tighter !mb-24 !text-center uppercase"
       style={{ backgroundColor: 'transparent' }}
       theme={theme}
     >
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-12">
         {projects.map((project, index) => (
           <ProjectCardComponent 
             key={project.id} 
             project={project} 
             onProjectSelect={onProjectSelect} 
             themeMode={themeMode}
-            isFeatured={index === 0}
+            span={spans[index % spans.length]}
           />
         ))}
       </div>

@@ -920,12 +920,8 @@ export default function InvestorsPage() {
                             {/* Mehul Chaudhary */}
                             <div className="p-8  bg-white border-2 border-black relative overflow-hidden flex flex-col">
                                 <div className="absolute top-0 right-0 p-8">
-                                    <div className="h-24 w-24  bg-muted/10 flex items-center justify-center overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 ring-4 ring-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-                                        <img
-                                            src="https://media.licdn.com/dms/image/v2/D5603AQGd9V_FiYOhKA/profile-displayphoto-scale_400_400/B56ZtqUEiuLAAg-/0/1767015207960?e=1770249600&v=beta&t=7o89mt5_KZdDjztQiptMMV0aSj6jt-kn32rRJL_1gpM"
-                                            alt="Mehul Chaudhary"
-                                            className="w-full h-full object-cover"
-                                        />
+                                    <div className="h-24 w-24  bg-primary/20 flex items-center justify-center overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 ring-4 ring-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] text-primary font-black text-4xl">
+                                        M
                                     </div>
                                 </div>
                                 <div className="mb-6">
@@ -959,12 +955,8 @@ export default function InvestorsPage() {
                             {/* Abhishek Soni */}
                             <div className="p-8  bg-white border-2 border-black relative overflow-hidden flex flex-col">
                                 <div className="absolute top-0 right-0 p-8">
-                                    <div className="h-24 w-24  bg-muted/10 flex items-center justify-center overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 ring-4 ring-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)]">
-                                        <img
-                                            src="https://media.licdn.com/dms/image/v2/D5603AQFjLE5cGRqz7Q/profile-displayphoto-shrink_400_400/profile-displayphoto-shrink_400_400/0/1691245446037?e=1770249600&v=beta&t=WbhBQJ-rBNzYMECPPjQg5aT7yvIi1xxTM17eBOX_nsM"
-                                            alt="Abhishek Soni"
-                                            className="w-full h-full object-cover"
-                                        />
+                                    <div className="h-24 w-24  bg-primary/20 flex items-center justify-center overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 ring-4 ring-background shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] text-primary font-black text-4xl">
+                                        A
                                     </div>
                                 </div>
                                 <div className="mb-6">
