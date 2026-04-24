@@ -102,7 +102,7 @@ function generateGradientColors(brandColor: string): {
   dark: string;
 } {
   const rgb = hexToRgb(brandColor);
-  if (!rgb) return { light: "#D9C5FF", dark: "#55407D" }; // Fallback to default purple
+  if (!rgb) return { light: "#CCFBF1", dark: "#134E4A" }; // Fallback to default teal
 
   const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
 

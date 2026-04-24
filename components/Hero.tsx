@@ -3,6 +3,7 @@
 import React from 'react';
 import { MailIcon, PhoneIcon, LinkedInIcon, ArrowRightIcon } from '../constants';
 import { ProjectThemeColors } from '../theme';
+import HeroIllustration from './illustrations/HeroIllustration';
 
 interface HeroProps {
   name: string;
@@ -96,13 +97,13 @@ const Hero: React.FC<HeroProps> = ({ name, title, tagline, briefIntro, contactLi
           </div>
 
           <div className="pt-24 w-full flex justify-center">
-            <div className="relative w-full max-w-4xl aspect-[16/9] border-4 border-black overflow-hidden" style={{ boxShadow: '16px 16px 0px 0px rgba(0,0,0,1)' }}>
-              <img
-                src="https://github.com/cmehul96/Portfolio/blob/main/indi12.jpeg?raw=true"
-                alt="Work preview"
+            <div className="relative w-full max-w-4xl aspect-[16/9] border-4 border-black overflow-hidden bg-white" style={{ boxShadow: '16px 16px 0px 0px rgba(0,0,0,1)' }}>
+              <HeroIllustration
+                primaryColor="#4285F4"
+                secondaryColor="#FF4081"
                 className="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
               />
-              <div className="absolute inset-0 bg-black/20 flex items-end p-8">
+              <div className="absolute inset-0 bg-black/5 flex items-end p-8">
                 <div className="text-left bg-black p-4 border-2 border-white">
                   <p className="text-white/60 text-[10px] font-black uppercase tracking-widest mb-1">Featured Project</p>
                   <p className="text-white text-2xl font-black uppercase tracking-tighter">Foresite Command Center</p>

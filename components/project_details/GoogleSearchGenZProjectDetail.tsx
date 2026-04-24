@@ -4,6 +4,13 @@ import { PortfolioProject } from '../../types';
 import { ProjectThemeColors } from '../../theme';
 import DetailItemCard from '../ui_elements/DetailItemCard'; // Import DetailItemCard
 import { BeakerIcon } from '../../constants'; // For methodology icon
+import UserInterviewIllustration from '../illustrations/UserInterview';
+import FieldResearchIllustration from '../illustrations/FieldResearch';
+import AffinityMappingIllustration from '../illustrations/AffinityMapping';
+import PrototypingIllustration from '../illustrations/Prototyping';
+import MetricsIllustration from '../illustrations/Metrics';
+import PersonaIllustration from '../illustrations/Persona';
+import SurveyIllustration from '../illustrations/Survey';
 
 // Import shared UI elements
 import SectionHeading from '../ui_elements/SectionHeading';
@@ -43,18 +50,12 @@ const GoogleSearchGenZProjectDetail: React.FC<GoogleSearchGenZProjectDetailProps
         </p>
       </header>
       
-      <div className="relative w-full mb-10 md:mb-14">
-        <img
-          src={project.imageUrl}
-          alt={`Showcase image for ${project.title}`}
-          className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-          style={{ maxHeight: '480px', border: `1px solid ${theme.outlineVariant}` }}
-          loading="lazy"
-        />
+      <div className="relative w-full mb-10 md:mb-14 aspect-[21/9] bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center overflow-hidden">
+        <UserInterviewIllustration />
         {project.tags && project.tags.length > 0 && (
           <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4 flex flex-wrap gap-2 bg-black/30  p-2 md:p-3 ">
             {project.tags.slice(0, 3).map((tag, index) => (
-              <span key={index} className="px-3 py-1.5 text-xs  font-medium" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
+              <span key={index} className="px-3 py-1.5 text-xs  font-black border-2 border-black" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
                 {tag}
               </span>
             ))}
@@ -115,7 +116,9 @@ const GoogleSearchGenZProjectDetail: React.FC<GoogleSearchGenZProjectDetailProps
         <Paragraph theme={pageContextTheme} variant="primary" isHtml>
             {project.impact}
         </Paragraph>
-        <ImagePlaceholder label="Visual representation of new features or engagement uplift" theme={theme} className="mt-6"/>
+        <div className="mt-6 w-full aspect-video bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center">
+            <MetricsIllustration primaryColor={theme.primary} secondaryColor={theme.secondary} className="w-1/3 h-1/2" />
+        </div>
       </section>
 
       {project.keyLearnings && project.keyLearnings.length > 0 && (

@@ -6,7 +6,7 @@ import { ForesightMascot } from "@/components/ui/foresight-mascot";
 export default function RichFooter() {
     return (
         <footer className="relative border-t border-black bg-background/95  overflow-hidden">
-            {/* Subtle purple glow effect */}
+            {/* Subtle teal glow effect */}
             <div className="absolute -top-1/4 lg:-top-1/2 inset-x-0 mx-auto bg-primary/20 lg:bg-primary/30  w-1/2 h-1/4  lg:" />
 
             {/* Top gradient line */}

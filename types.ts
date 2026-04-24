@@ -46,7 +46,6 @@ export interface PortfolioProject {
   id: string;
   title: string;
   shortDescription: string;
-  imageUrl: string;
   tags: string[];
   problem: string | React.ReactNode;
   solution: string | React.ReactNode;

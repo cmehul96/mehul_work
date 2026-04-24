@@ -7,6 +7,14 @@ import SectionHeading from '../ui_elements/SectionHeading';
 import Paragraph from '../ui_elements/Paragraph';
 import InsightCard from '../ui_elements/InsightCard';
 import DetailItemCard from '../ui_elements/DetailItemCard';
+import UserInterviewIllustration from '../illustrations/UserInterview';
+import FieldResearchIllustration from '../illustrations/FieldResearch';
+import AffinityMappingIllustration from '../illustrations/AffinityMapping';
+import PrototypingIllustration from '../illustrations/Prototyping';
+import MetricsIllustration from '../illustrations/Metrics';
+import PersonaIllustration from '../illustrations/Persona';
+import SurveyIllustration from '../illustrations/Survey';
+
 import {
     InfoIcon,
     SparklesIcon,
@@ -64,29 +72,25 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
       icon: <AcademicCapIcon />,
       title: "Pillar 1: Education & Trust Building",
       description: "Counter fear and misinformation for NTC users by demystifying credit card usage, fees, and benefits, building trust and positioning the card as a safe, smart financial tool.",
-      imageLabel: "Visual for Education Pillar",
-      imageUrl: "https://github.com/cmehul96/Portfolio/blob/main/f20.jpeg?raw=true"
+      imageLabel: "Visual for Education Pillar"
     },
     {
       icon: <SparklesIcon />,
       title: "Pillar 2: Redefining & Communicating Value",
       description: "Address gaps in store page communication. Redesign to clearly demonstrate benefits (e.g., savings calculator), as users misunderstood cashback and terms like 'lounge access'.",
-      imageLabel: "Visual for Redefining Value Pillar",
-      imageUrl: "https://github.com/cmehul96/Portfolio/blob/main/f9.jpeg?raw=true"
+      imageLabel: "Visual for Redefining Value Pillar"
     },
     {
       icon: <UsersGroupIcon />,
       title: "Pillar 3: Strategic & Targeted Acquisition",
       description: "For high-potential ETC users, proposed a 'card-on-card' strategy. For NTC users (especially working women), focused on hyper-relevant offers.",
-      imageLabel: "Visual for Targeted Acquisition Pillar",
-      imageUrl: "https://github.com/cmehul96/Portfolio/blob/main/f3.jpeg?raw=true"
+      imageLabel: "Visual for Targeted Acquisition Pillar"
     },
     {
       icon: <StrategyIcon />,
       title: "Pillar 4: Enhancing Engagement & Retention",
       description: "Improve in-app card management to be a one-stop-shop for payments, expense tracking, and offer discovery, increasing engagement and retention.",
-      imageLabel: "Visual for Enhancing Retention Pillar",
-      imageUrl: "https://github.com/cmehul96/Portfolio/blob/main/f2.jpeg?raw=true"
+      imageLabel: "Visual for Enhancing Retention Pillar"
     }
   ];
 
@@ -103,18 +107,12 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
         </p>
       </header>
 
-      <div className="relative w-full mb-10 md:mb-14">
-        <img
-          src={project.imageUrl}
-          alt={`Showcase image for ${project.title}`}
-          className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-          style={{ maxHeight: '480px', border: `1px solid ${theme.outlineVariant}` }}
-          loading="lazy"
-        />
+      <div className="relative w-full mb-10 md:mb-14 aspect-[21/9] bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center overflow-hidden">
+        <MetricsIllustration primaryColor={theme.primary} secondaryColor={theme.secondary} className="w-1/2 h-1/2" />
         {project.tags && project.tags.length > 0 && (
           <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4 flex flex-wrap gap-2 bg-black/30  p-2 md:p-3 ">
             {project.tags.slice(0, 3).map((tag, index) => (
-              <span key={index} className="px-3 py-1.5 text-xs  font-medium" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
+              <span key={index} className="px-3 py-1.5 text-xs  font-black border-2 border-black" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
                 {tag}
               </span>
             ))}
@@ -144,13 +142,9 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                 theme={theme}
                 className="h-full"
             >
-                <img
-                    src="https://github.com/cmehul96/Portfolio/blob/main/f16.jpg?raw=true"
-                    alt="Visualizing NTC User Apprehensions"
-                    className="w-full h-full object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-                    style={{ border: `1px solid ${theme.imageBorderColor}` }}
-                    loading="lazy"
-                />
+                <div className="aspect-video bg-white border-t-4 border-black flex items-center justify-center p-8">
+                    <PersonaIllustration primaryColor={theme.primary} secondaryColor={theme.secondary} />
+                </div>
             </DetailItemCard>
             <DetailItemCard
                 icon={<SparklesIcon />}
@@ -159,13 +153,9 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                 theme={theme}
                 className="h-full"
             >
-                <img
-                    src="https://github.com/cmehul96/Portfolio/blob/main/f13.jpg?raw=true"
-                    alt="Visualizing ETC User Value Proposition Needs"
-                    className="w-full h-full object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-                    style={{ border: `1px solid ${theme.imageBorderColor}` }}
-                    loading="lazy"
-                />
+                <div className="aspect-video bg-white border-t-4 border-black flex items-center justify-center p-8">
+                    <MetricsIllustration primaryColor={theme.primary} secondaryColor={theme.secondary} />
+                </div>
             </DetailItemCard>
         </div>
       </section>
@@ -185,13 +175,9 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                 theme={theme}
                 className="h-full"
             >
-                <img
-                    src="https://github.com/cmehul96/Portfolio/blob/main/f10.jpeg?raw=true"
-                    alt="Image of Focus Group Session"
-                    className="w-full h-full object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-                    style={{ border: `1px solid ${theme.imageBorderColor}` }}
-                    loading="lazy"
-                />
+                <div className="aspect-video bg-white border-t-4 border-black flex items-center justify-center p-8">
+                    <UserInterviewIllustration />
+                </div>
             </DetailItemCard>
             <DetailItemCard
                 icon={<CheckBadgeIcon />}
@@ -200,13 +186,9 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                 theme={theme}
                 className="h-full"
             >
-                <img
-                    src="https://github.com/cmehul96/Portfolio/blob/main/f4.jpeg?raw=true"
-                    alt="Image of Usability Testing on Store Page"
-                    className="w-full aspect-square object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-                    style={{ border: `1px solid ${theme.imageBorderColor}` }}
-                    loading="lazy"
-                />
+                <div className="aspect-video bg-white border-t-4 border-black flex items-center justify-center p-8">
+                    <PrototypingIllustration primaryColor={theme.primary} secondaryColor={theme.secondary} />
+                </div>
             </DetailItemCard>
         </div>
       </section>
@@ -231,19 +213,11 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                   quote={quotes[idx]}
                   theme={theme}
                 >
-                  <img
-                    src={
-                      idx === 0
-                        ? "https://github.com/cmehul96/Portfolio/blob/main/f32.jpeg?raw=true"
-                        : idx === 1
-                        ? "https://github.com/cmehul96/Portfolio/blob/main/f11.jpeg?raw=true"
-                        : "https://github.com/cmehul96/Portfolio/blob/main/f21.jpeg?raw=true"
-                    }
-                    alt={`Visual for Insight ${idx + 1}`}
-                    className="w-full aspect-video object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-3"
-                    style={{ border: `1px solid ${theme.imageBorderColor}` }}
-                    loading="lazy"
-                  />
+                  <div className="aspect-video bg-white border-t-4 border-black flex items-center justify-center p-8 mt-3">
+                    {idx === 0 ? <AffinityMappingIllustration primaryColor={theme.primary} /> :
+                     idx === 1 ? <UserInterviewIllustration /> :
+                     <SurveyIllustration primaryColor={theme.primary} />}
+                  </div>
                 </InsightCard>
               );
             })}
@@ -270,13 +244,12 @@ const FlipkartCreditCardProjectDetail: React.FC<FlipkartCreditCardProjectDetailP
                     theme={theme}
                     className="h-full"
                 >
-                    <img
-                        src={pillar.imageUrl}
-                        alt={pillar.imageLabel}
-                        className="w-full h-full object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-                        style={{ border: `1px solid ${theme.imageBorderColor}` }}
-                        loading="lazy"
-                    />
+                    <div className="aspect-video bg-white border-t-4 border-black flex items-center justify-center p-8">
+                        {index === 0 ? <SurveyIllustration primaryColor={theme.primary} /> :
+                         index === 1 ? <PrototypingIllustration primaryColor={theme.primary} /> :
+                         index === 2 ? <PersonaIllustration primaryColor={theme.primary} /> :
+                         <MetricsIllustration primaryColor={theme.primary} />}
+                    </div>
                 </DetailItemCard>
             ))}
         </div>

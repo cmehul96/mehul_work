@@ -8,8 +8,8 @@ import { cn } from "@/lib/utils";
 export function SyntheticPanelsIllustration() {
     const panels = [
         { name: "Gen Z Techies", code: "Z-T", delay: 0, x: "70%", y: "25%", icon: Zap, color: "text-blue-500", floatDuration: 4 },
-        { name: "Global HR Leads", code: "HR-L", delay: 0.5, x: "75%", y: "70%", icon: Users, color: "text-purple-500", floatDuration: 5 },
-        { name: "SaaS Founders", code: "SF-01", delay: 1, x: "25%", y: "65%", icon: Microchip, color: "text-indigo-500", floatDuration: 4.5 },
+        { name: "Global HR Leads", code: "HR-L", delay: 0.5, x: "75%", y: "70%", icon: Users, color: "text-teal-500", floatDuration: 5 },
+        { name: "SaaS Founders", code: "SF-01", delay: 1, x: "25%", y: "65%", icon: Microchip, color: "text-blue-500", floatDuration: 4.5 },
         { name: "Retail Buyers", code: "RB-NX", delay: 1.5, x: "20%", y: "30%", icon: Globe, color: "text-emerald-500", floatDuration: 5.5 },
     ];
 

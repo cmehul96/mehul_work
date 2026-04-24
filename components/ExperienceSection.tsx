@@ -11,14 +11,22 @@ interface ExperienceItemProps {
 }
 
 const ExperienceItemComponent: React.FC<ExperienceItemProps> = ({ experience, theme }) => {
-  const logoMap: Record<string, string> = {
-    indihood: "https://github.com/cmehul96/Portfolio/blob/main/logo1.jpg?raw=true",
-    swiggy: "https://github.com/cmehul96/Portfolio/blob/main/logo2.jpg?raw=true",
-    flipkart: "https://github.com/cmehul96/Portfolio/blob/main/logo3.jpg?raw=true",
-    uber: "https://github.com/cmehul96/Portfolio/blob/main/logo4.jpg?raw=true"
-  };
+  const renderLogo = () => {
+    const firstLetter = experience.company.charAt(0);
+    const bgColor = experience.id === 'indihood' ? '#8D6E63' :
+                   experience.id === 'swiggy' ? '#F97F29' :
+                   experience.id === 'flipkart' ? '#2874F0' :
+                   experience.id === 'uber' ? '#000000' : theme.primary;
 
-  const logoUrl = logoMap[experience.id] || `https://picsum.photos/seed/${experience.logoSeed || experience.id}/80/80`;
+    return (
+      <div
+        className="w-full h-full flex items-center justify-center font-black text-4xl text-white"
+        style={{ backgroundColor: bgColor }}
+      >
+        {firstLetter}
+      </div>
+    );
+  };
 
   return (
     <div className="group relative mb-12 last:mb-0">
@@ -29,13 +37,8 @@ const ExperienceItemComponent: React.FC<ExperienceItemProps> = ({ experience, th
             elevation="md"
             className="flex flex-col items-center justify-center p-8"
           >
-            <div className="w-20 h-20 border-4 border-black mb-4 bg-white p-2">
-              <img 
-                src={logoUrl} 
-                alt={`${experience.company} logo`}
-                className="w-full h-full object-contain grayscale group-hover:grayscale-0 transition-all"
-                loading="lazy"
-              />
+            <div className="w-20 h-20 border-4 border-black mb-4 bg-white overflow-hidden grayscale group-hover:grayscale-0 transition-all">
+              {renderLogo()}
             </div>
             <h4 className="text-xl font-black text-center uppercase tracking-tighter">{experience.company}</h4>
             <p className="text-[10px] font-black uppercase tracking-widest mt-2 bg-black text-white px-2 py-0.5">{experience.location}</p>

@@ -9,6 +9,14 @@ import Paragraph from '../ui_elements/Paragraph';
 import StyledList from '../ui_elements/StyledList';
 import InsightCard from '../ui_elements/InsightCard';
 import ImagePlaceholder from '../ui_elements/ImagePlaceholder';
+import UserInterviewIllustration from '../illustrations/UserInterview';
+import FieldResearchIllustration from '../illustrations/FieldResearch';
+import AffinityMappingIllustration from '../illustrations/AffinityMapping';
+import PrototypingIllustration from '../illustrations/Prototyping';
+import MetricsIllustration from '../illustrations/Metrics';
+import PersonaIllustration from '../illustrations/Persona';
+import SurveyIllustration from '../illustrations/Survey';
+import DataAnalysisIllustration from '../illustrations/DataAnalysis';
 
 interface SwiggyHFUsersProjectDetailProps {
   project: PortfolioProject;
@@ -69,18 +77,12 @@ const SwiggyHFUsersProjectDetail: FC<SwiggyHFUsersProjectDetailProps> = ({ proje
         </p>
       </header>
       
-      <div className="relative w-full mb-10 md:mb-14">
-        <img
-          src={project.imageUrl}
-          alt={`Showcase image for ${project.title}`}
-          className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]"
-          style={{ maxHeight: '480px', border: `1px solid ${theme.outlineVariant}` }}
-          loading="lazy"
-        />
+      <div className="relative w-full mb-10 md:mb-14 aspect-[21/9] bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center overflow-hidden">
+        <DataAnalysisIllustration />
         {project.tags && project.tags.length > 0 && (
           <div className="absolute bottom-3 left-3 md:bottom-4 md:left-4 flex flex-wrap gap-2 bg-black/30  p-2 md:p-3 ">
             {project.tags.slice(0, 3).map((tag, index) => (
-              <span key={index} className="px-3 py-1.5 text-xs  font-medium" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
+              <span key={index} className="px-3 py-1.5 text-xs  font-black border-2 border-black" style={{backgroundColor: theme.primary, color: theme.onPrimary}}>
                 {tag}
               </span>
             ))}
@@ -93,13 +95,9 @@ const SwiggyHFUsersProjectDetail: FC<SwiggyHFUsersProjectDetailProps> = ({ proje
         <Paragraph theme={pageContextTheme} variant="primary">
           {project.problem}
         </Paragraph>
-        <img
-            src="https://github.com/cmehul96/Portfolio/blob/main/Gemini_Generated_Image_80ogef80ogef80og.jpeg?raw=true"
-            alt="Visualizing User Frustration: Order Time Discrepancy"
-            className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-6"
-            style={{ border: `1px solid ${theme.outlineVariant}`, maxHeight: '400px' }}
-            loading="lazy"
-        />
+        <div className="w-full aspect-video bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] mt-6 flex items-center justify-center p-8">
+            <PersonaIllustration primaryColor={theme.primary} secondaryColor={theme.secondary} />
+        </div>
       </section>
       
       <hr className={hrClass} style={{borderColor: theme.outlineVariant}} />
@@ -115,13 +113,9 @@ const SwiggyHFUsersProjectDetail: FC<SwiggyHFUsersProjectDetailProps> = ({ proje
           items={approachDetails}
           itemClassName="mb-1.5"
         />
-        <img
-            src="https://github.com/cmehul96/Portfolio/blob/main/Gemini_Generated_Image_6ngyg76ngyg76ngy.jpeg?raw=true"
-            alt="Hybrid Methodology: Interviews & Behavioral Walkthroughs"
-            className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-6"
-            style={{ border: `1px solid ${theme.outlineVariant}`, maxHeight: '450px' }}
-            loading="lazy"
-        />
+        <div className="w-full aspect-video bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] mt-6 flex items-center justify-center p-8">
+            <UserInterviewIllustration />
+        </div>
       </section>
       
       <hr className={hrClass} style={{borderColor: theme.outlineVariant}} />
@@ -142,37 +136,11 @@ const SwiggyHFUsersProjectDetail: FC<SwiggyHFUsersProjectDetailProps> = ({ proje
                     description={insight.description}
                     theme={theme}
                   >
-                    {index === 0 ? (
-                       <img 
-                        src="https://github.com/cmehul96/Portfolio/blob/main/Gemini_Generated_Image_xckudmxckudmxcku.jpeg?raw=true" 
-                        alt={`Visual for Insight ${index + 1}: ${insight.title}`}
-                        className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-3"
-                        style={{ border: `1px solid ${theme.imageBorderColor}` }}
-                        loading="lazy"
-                      />
-                    ) : index === 1 ? (
-                      <img 
-                        src="https://github.com/cmehul96/Portfolio/blob/main/Gemini_Generated_Image_2rrj852rrj852rrj.jpeg?raw=true" 
-                        alt={`Visual for Insight ${index + 1}: ${insight.title}`}
-                        className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-3"
-                        style={{ border: `1px solid ${theme.imageBorderColor}` }}
-                        loading="lazy"
-                      />
-                    ) : index === 2 ? (
-                      <img 
-                        src="https://github.com/cmehul96/Portfolio/blob/main/Gemini_Generated_Image_asnshvasnshvasns.jpeg?raw=true" 
-                        alt={`Visual for Insight ${index + 1}: ${insight.title}`}
-                        className="w-full h-auto object-cover  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-3"
-                        style={{ border: `1px solid ${theme.imageBorderColor}` }}
-                        loading="lazy"
-                      />
-                    ) : (
-                      <ImagePlaceholder 
-                          label={`Visual for Insight ${index + 1}: ${insight.title}`} 
-                          theme={theme} 
-                          className="!my-0" 
-                      />
-                    )}
+                    <div className="aspect-video bg-white border-t-4 border-black flex items-center justify-center p-8 mt-3">
+                        {index % 3 === 0 ? <AffinityMappingIllustration primaryColor={theme.primary} /> :
+                         index % 3 === 1 ? <UserInterviewIllustration /> :
+                         <MetricsIllustration primaryColor={theme.primary} />}
+                    </div>
                   </InsightCard>
                 );
             })}
@@ -196,13 +164,9 @@ const SwiggyHFUsersProjectDetail: FC<SwiggyHFUsersProjectDetailProps> = ({ proje
           ))}
           itemClassName="mb-1.5"
         />
-        <img
-            src="https://github.com/cmehul96/Portfolio/blob/main/Group%2035560.jpg?raw=true"
-            alt="Impact: Recommended Solutions - Mockups or Results"
-            className="w-full h-auto object-contain  shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] mt-6"
-            style={{ border: `1px solid ${theme.outlineVariant}`, maxHeight: '500px' }}
-            loading="lazy"
-        />
+        <div className="w-full aspect-video bg-white border-4 border-black shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] mt-6 flex items-center justify-center p-8">
+            <PrototypingIllustration primaryColor={theme.primary} secondaryColor={theme.secondary} />
+        </div>
       </section>
       
       <div className="mt-12 md:mt-16 text-center">
